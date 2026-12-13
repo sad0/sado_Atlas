@@ -519,7 +519,8 @@ local function CreateWizard()
     local extraH = TILE_H + TILE_GAP
     local pbH = 40
     local alphaH = 44
-    wiz = Styled("sado_AtlasWizard", W, 116 + gridH + extraH + pbH + 8 + alphaH + 8 + 124 + 70)
+    local specH = 30
+    wiz = Styled("sado_AtlasWizard", W, 116 + gridH + extraH + pbH + 8 + alphaH + 8 + specH + 124 + 70)
     wiz.title:SetText(L.WIZ_TITLE)
     wiz.sub:SetText(L.REMIND_EXPERIMENTAL)
     wiz.text = wiz:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -636,8 +637,26 @@ local function CreateWizard()
         if a then self.value:SetText(math.floor(a * 100 + 0.5) .. "%") end
     end)
     wiz.alphaSlider = sl
+    -- spec for "Usable by me": detected from the talents, or picked here (the author 2026-12-13)
+    local yS = yA - alphaH - 8
+    wiz.spec = wiz:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    wiz.spec:SetPoint("TOPLEFT", 20, yS - 5)
+    wiz.specBtn = Button(wiz, L.PROFILE_CHOOSE, 110)
+    wiz.specBtn:SetPoint("TOPRIGHT", wiz, "TOPLEFT", 16 + GRID_W, yS)
+    wiz.specBtn:SetScript("OnClick", function(self)
+        local I = NS.Interest
+        local names = { L.WIZ_SPEC_AUTO }
+        for t = 1, 3 do names[#names + 1] = I.TreeName(t) end
+        ListMenu(self, names, function(n)
+            NS.CharDB.spec = nil
+            for t = 1, 3 do if n == I.TreeName(t) then NS.CharDB.spec = t end end
+            I.Invalidate()
+            if NS.Book and NS.Book.Refresh then NS.Book.Refresh() end
+            UI.ShowWizard()
+        end)
+    end)
     -- profiles (AceDB style), in a quieter box of their own
-    local py = yA - alphaH - 8
+    local py = yS - specH
     wiz.pbox = CreateFrame("Frame", nil, wiz, BackdropTemplateMixin and "BackdropTemplate" or nil)
     wiz.pbox:SetPoint("TOPLEFT", 16, py)
     wiz.pbox:SetSize(GRID_W, 124)
@@ -725,6 +744,12 @@ function UI.ShowWizard()
     wiz.alphaSlider:SetValue(math.floor(a * 100 + 0.5))
     wiz.alphaSlider.syncing = false
     wiz.alphaSlider.value:SetText(math.floor(a * 100 + 0.5) .. "%")
+    do
+        local I = NS.Interest
+        local tree, detected = I.Tree()
+        local name = I.TreeName(tree)
+        wiz.spec:SetText(L.WIZ_SPEC:format(detected and L.WIZ_SPEC_DETECTED:format(name) or name))
+    end
     local cur = NS.Profiles.Current()
     wiz.profile:SetText(L.PROFILE_CURRENT:format(cur, NS.Profiles.Users(cur)))
     local nm = #R.MutedZones()

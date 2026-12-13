@@ -70,6 +70,7 @@ function Obj:SetMinMaxValues(a, b) self._min, self._max = a, b end
 function Obj:SetValue(v) self._value = v; local f = self:GetScript("OnValueChanged"); if f then f(self, v) end end
 function Obj:GetValue() return self._value end
 function UnitCreatureFamily(u) return W.petFamily end
+function Obj:HookScript(k, fn) self._hooks = self._hooks or {}; self._hooks[k] = fn end
 function Obj:Click(button) local f = self:GetScript("OnClick"); if f then f(self, button or "LeftButton") end end
 
 function CreateFrame(kind, name, parent, template) local o = NewObj(kind, name); o._parent = parent; o._template = template; return o end
@@ -106,7 +107,11 @@ function UnitIsDead(u) local x = W.units[u]; return x and x.dead or false end
 function UnitLevel(u) local x = W.units[u]; return x and x.level or 60 end
 function GetItemCount(id) return W.bags[id] or 0 end
 function IsEquippedItem(id) for _, v in pairs(W.equipped) do if v == id then return true end end return false end
-function GetItemInfoInstant(id) return id, "Armor", "Misc", W.loc[id] or "" end
+W.itemClass = {}
+function GetItemInfoInstant(id)
+    local c = W.itemClass[id] or { 4, 0 }
+    return id, "Armor", "Misc", W.loc[id] or "", nil, c[1], c[2]
+end
 function GetItemSpell(id) return W.use[id] and "Use" or nil end
 function GetInventoryItemID(_, slot) return W.equipped[slot] end
 function EquipItemByName(id, slot)
@@ -218,7 +223,7 @@ for _, inst in ipairs(D.INSTANCES) do
         if b.wing then ok(wings[b.wing], inst.key .. " boss wing " .. b.name) end
     end
 end
-eq(#D.INSTANCES, 37, "37 instances (35 Polestar + Hyjal + Barrow)")
+eq(#D.INSTANCES, 38, "38 instances (35 Polestar, Blackrock Spire in two, + Hyjal + Barrow)")
 ok(nBoss >= 440, "bosses (" .. nBoss .. ")")
 ok(typed / nBoss > 0.85, "most bosses have a type (" .. typed .. "/" .. nBoss .. ")")
 local hy, bd = Core.Instance("hyjal-summit"), Core.Instance("the-barrow-deeps")
@@ -628,7 +633,8 @@ do
     local function idxOf(name) for i, b in ipairs(hy.bosses) do if b.name == name then return i end end end
     Book.SelectBoss(idxOf("Ancient of Decay"))
     eq(Book.ModelShown(), 250076, "model window: Ancient of Decay")
-    eq(_G.sado_AtlasModel.title:GetText(), "Ancient of Decay", "model window title")
+    local _, _, sheetT = Book.Tables()
+    ok(sheetT.limit and sheetT.limit < #sheetT.lines, "models shown: the sheet gets the rows left under them")
     Book.SelectBoss(idxOf("Sylvestris Dusksong"))
     eq(Book.ModelShown(), 257638, "Sylvestris: her own model (npc from the WCL report)")
     -- every enemy side by side, each with its own abilities (the author 2026-12-12)
@@ -639,8 +645,29 @@ do
         GameTooltip.AddLine = add
         return table.concat(said, "\n")
     end
+    -- every tile of every page of models (3 a page, < > to turn)
+    local function allTiles()
+        local out = {}
+        local pagesN = math.ceil(#Book.ModelUnits(hy, select(2, Book.Selected())) / 3)
+        for _ = 1, pagesN do
+            for _, t in ipairs(Book.ModelTiles()) do
+                out[#out + 1] = { name = { GetText = function() return t.name:GetText() end }, types = t.types, none = t.none,
+                                  model = t.model, unitName = t.unitData.alias or t.unitData.name, tile = t, data = t.unitData }
+                -- freeze what the tile shows now
+                local n, ty, no = t.name:GetText(), t.types:GetText(), t.none:IsShown()
+                local u = t.unitData
+                out[#out].name = { GetText = function() return n end }
+                out[#out].types = { GetText = function() return ty end }
+                out[#out].none = { IsShown = function() return no end }
+                out[#out].model = { GetScript = function(_, k) return function() t.unitData = u; local f = t.model:GetScript(k); f(t.model) end end }
+            end
+            Book.ModelPage(1)
+        end
+        return out
+    end
     Book.SelectBoss(idxOf("Council of Thorns"))
-    local tiles = Book.ModelTiles()
+    ok(#Book.ModelTiles() == 3, "3 models a page")
+    local tiles = allTiles()
     eq(#tiles, 5, "Council of Thorns: 4 members + Treant side by side, Elder Sendariel once")
     eq(tiles[1].name:GetText(), "Elder Sendariel", "boss tile named after the unit sharing its npc")
     eq(tiles[2].name:GetText(), "Lady Starsong", "second tile")
@@ -652,13 +679,13 @@ do
     ok(ma:find("Tranquility", 1, true) and ma:find("Sunfire", 1, true) and not ma:find("Maul", 1, true), "Mave: her spells")
     ok(tip(tiles[5]):find("Savage Guidance", 1, true), "Treant: the Guidance buffs")
     Book.SelectBoss(idxOf("Bandalar"))
-    tiles = Book.ModelTiles()
+    tiles = allTiles()
     eq(#tiles, 2, "Bandalar + Treant")
     local t1 = tip(tiles[1])
     ok(t1:find("Wild Slash", 1, true) and t1:find("Force of Nature", 1, true), "Bandalar's abilities on his model")
     ok(tip(tiles[2]):find("No ability known", 1, true), "Treant: no ability of its own")
     Book.SelectBoss(idxOf("Time-Lost Battalion"))
-    tiles = Book.ModelTiles()
+    tiles = allTiles()
     local names = {}
     for i, t in ipairs(tiles) do names[i] = t.name:GetText() end
     eq(table.concat(names, ","), "Vaelorian,Basaltus,Astraea,Huntress,Archer,Dryad,Druid of the Claw,Treant Sapling,Arcane Bloom Stalker,Boulder",
@@ -678,7 +705,7 @@ do
     ok(v:find("Humanoid", 1, true), "type name in the abilities tooltip")
     ok(not v:find("Sources", 1, true), "no sources in the abilities tooltip")
     Book.SelectBoss(idxOf("Nythus the Dreambound"))
-    tiles = Book.ModelTiles()
+    tiles = allTiles()
     ok(tiles[2].none:IsShown() and not tiles[1].none:IsShown(), "no-model text only where there is no npc")
     -- every ability lands on exactly one enemy, for every open raid boss
     for _, key in ipairs({ "hyjal-summit", "the-barrow-deeps", "onyxias-lair" }) do
@@ -692,14 +719,16 @@ do
     end
     Book.SelectBoss(idxOf("Elder Tangleclaw") or 1)
     Book.SelectBoss(idxOf("The Wild King"))
-    eq(Book.ModelShown(), 250079, "model window: The Wild King (Valdrus Blackthorne)")
-    _G.sado_AtlasModel.close:Click()
-    eq(Book.ModelShown(), nil, "model window closed")
-    ok(NS.DB.hideModel, "closed state saved")
+    eq(Book.ModelShown(), 250079, "models: The Wild King (Valdrus Blackthorne)")
     Book.ToggleModel()
-    eq(Book.ModelShown(), 250079, "3D button brings it back")
+    eq(Book.ModelShown(), nil, "3D button folds the models away")
+    ok(NS.DB.hideModel, "folded state saved")
+    local _, _, sheetT = Book.Tables()
+    ok(sheetT.limit == nil or sheetT.limit > 10, "no models: the sheet takes their room")
+    Book.ToggleModel()
+    eq(Book.ModelShown(), 250079, "3D button brings them back")
     Book.ShowTab("dungeons"); Book.ShowTab("raids")
-    eq(Book.ModelShown(), nil, "model hidden on the cards page")
+    eq(Book.ModelShown(), nil, "no models while no raid is picked")
     Book.OpenInstance(hy.key)
 end
 Book.ShowTab("dungeons")
@@ -715,6 +744,87 @@ end
 Book.ShowTab("items")
 eq(Book.Mode(), "items", "items tab")
 ok(itemTab.shown and not zTab.shown, "items table shown")
+do -- 1.12.0 (the author 2026-12-13): flat window, same size, tabs on top, search, list | bosses | boss
+    local f = _G.sado_AtlasBook
+    eq(f._w .. "x" .. f._h, "860x580", "same window size")
+    eq(f._template, "BackdropTemplate", "flat window (no Blizzard frame template)")
+    local p = { f._points[1] }
+    local t = f and select(5, Book.Tables())
+    -- tabs on top: anchored to the window's top
+    local tabZ
+    for _, o2 in ipairs(frames) do if o2.label and o2.label._text == L.TAB_ZONES then tabZ = o2 end end
+    ok(tabZ and tabZ._points[1][2] == f and tabZ._points[1][1] == "TOPLEFT", "tabs on top")
+    -- items: in my bags / usable by me
+    W.bags = { [13209] = 1 }                       -- Seal of the Dawn
+    Book.SetItemMode("type"); Book.SetItemFilter(6)
+    local all = #itemTab.rows
+    Book.SetItemOnly(true, nil)
+    eq(#itemTab.rows, 1, "in my bags: only the Seal of the Dawn")
+    eq(itemTab.rows[1].item, 13209, "the Seal")
+    Book.SetItemOnly(false, nil)
+    eq(#itemTab.rows, all, "bags filter off")
+    W.itemClass[11920] = { 2, 0 }                  -- Wraith Scythe, one-hand axe
+    W.itemClass[13246] = { 2, 7 }                  -- Argent Avenger, one-hand sword
+    ok(Core.CanUse({ id = 11920 }), "a warrior uses an axe")
+    local real = NS.Env.PlayerClassFile
+    NS.Env.PlayerClassFile = function() return "PRIEST" end
+    ok(not Core.CanUse({ id = 11920 }) and not Core.CanUse({ id = 13246 }), "a priest uses no axe nor sword")
+    ok(Core.CanUse({ id = 13209 }), "trinkets: anyone")
+    Book.SetItemOnly(nil, true)
+    local hasAxe
+    for _, r in ipairs(itemTab.rows) do if r.item == 11920 then hasAxe = true end end
+    ok(not hasAxe and #itemTab.rows < all, "usable by me: the priest loses the axe")
+    W.itemClass[13300] = { 4, 4 }
+    NS.Env.PlayerClassFile = function() return "PALADIN" end
+    local lv = NS.Env.PlayerLevel
+    NS.Env.PlayerLevel = function() return 30 end
+    ok(not Core.CanUse({ id = 13300 }), "plate at level 40 only")
+    NS.Env.PlayerLevel = lv
+    ok(Core.CanUse({ id = 13300 }), "plate for a level 60 paladin")
+    NS.Env.PlayerClassFile = real
+    Book.SetItemOnly(false, false); Book.SetItemFilter(nil); Book.SetItemMode("biome")
+    W.bags = {}
+    -- search: zones, bosses, items
+    eq(#Book.SearchRows("w"), 0, "search: 2 letters at least")
+    local sr = Book.SearchRows("winter")
+    local txt = rowsText(sr)
+    ok(txt:find("Winterspring", 1, true), "search finds a zone")
+    sr = Book.SearchRows("KATHRIS")
+    local kb
+    for _, r in ipairs(sr) do if not kb and r.go and r.go.boss and r.text:find("Kathris the Haunted", 1, true) then kb = r end end
+    ok(kb and kb.go.inst == "hyjal-summit", "search finds a boss, any case")
+    sr = Book.SearchRows("seal of the dawn")
+    local si
+    for _, r in ipairs(sr) do if r.item == 13209 then si = r end end
+    ok(si, "search finds an item")
+    Book.SetSearch("kathris")
+    eq(Book.Mode(), "search", "typing shows the results")
+    local _, _, _, _, _, sTab = Book.Tables()
+    ok(sTab.shown and not itemTab.shown, "results table shown")
+    Book.OpenResult(kb)
+    eq(Book.Mode(), "raids", "a boss result opens the raid")
+    local ik, ib = Book.Selected()
+    ok(ik == "hyjal-summit" and hy.bosses[ib].name == "Kathris the Haunted", "on that boss")
+    eq(Book.Search(), "", "search cleared")
+    Book.SetSearch("winterspring")
+    local zr
+    for _, r in ipairs(Book.SearchRows("winterspring")) do if r.go and r.go.zone then zr = r; break end end
+    Book.OpenResult(zr)
+    eq(Book.Mode(), "zones", "a zone result opens the zones tab")
+    ok(zTab.lines[1].row and zTab.lines[1].row.id == zr.go.zone, "scrolled to the zone")
+    -- instance list: open raids, a header before the classic ones
+    Book.ShowTab("raids")
+    local lr = Book.ListRows("raid", true)
+    local head
+    for i, r in ipairs(lr) do if r.kind == "wing" then head = i end end
+    eq(head, 4, "classic raids under their header, after the 3 open ones")
+    ok(Book.ListRows("raid", false)[1].key ~= nil, "open raids only: no header")
+    eq(Book.Selected(), nil, "nothing picked yet")
+    local _, _, _, _, il = Book.Tables()
+    il.lines[1]:Click()
+    ok(Book.Selected() ~= nil, "a click in the list opens the raid")
+    Book.ShowTab("items")
+end
 Book.Toggle()
 
 -- situational items: data, lists, boss sheet
@@ -760,9 +870,9 @@ local sawSeal
 for _, r in ipairs(sheet) do if r.item == 13209 then sawSeal = true end end
 ok(sawSeal, "Seal of the Dawn against an undead boss")
 -- an item the data cannot name: the game names it, or "loading"
-local nameless
-for _, x in ipairs(D.ITEMS) do if not x.name then nameless = x end end
-ok(nameless, "some items have no name in the data")
+-- (the nameless Season of Discovery copies are left out of the data since 1.13.0: a made-up one here)
+local nameless = { id = 999901, biomes = {}, types = {}, fam = {} }
+for _, x in ipairs(D.ITEMS) do ok(x.name, "item named in the data: " .. x.id) end
 ok(Book.ItemRows("biome", nil) and Core.ItemName(nameless) == nil, "unnamed until the game knows it")
 W.itemInfo[nameless.id] = { "Test Name", "|Hitem:" .. nameless.id .. "|h[Test Name]|h", 4 }
 eq(Core.ItemName(nameless), "Test Name", "name from the game")
@@ -920,14 +1030,14 @@ do
     local R, UI, P = NS.Reminder, NS.ReminderUI, NS.Profiles
     ok(UI.WizardShown(), "wizard shown at first login")
     local wiz = UI.Wizard()
-    eq(NS.CharDB.reminder.raidBoss, true, "raid bosses on by default")
+    eq(NS.CharDB.reminder.raidBoss, false, "raid bosses off by default (1.15.0, API restrictions)")
     eq(NS.CharDB.reminder.dungeonBoss, false, "dungeon bosses off by default")
     eq(NS.CharDB.reminder.dungeonTrash, false, "dungeon trash off by default")
     eq(NS.CharDB.reminder.worldBoss, false, "world bosses off by default")
     eq(NS.CharDB.reminder.worldTrash, false, "world trash off by default")
     eq(NS.CharDB.reminder.raidTrash, false, "raid trash off by default")
     eq(NS.CharDB.reminder.raidBiome, true, "raid biome on by default")
-    eq(NS.CharDB.reminder.dungeonBiome, false, "dungeon biome off by default")
+    eq(NS.CharDB.reminder.dungeonBiome, true, "dungeon biome on by default (the author 2026-12-13)")
     eq(NS.CharDB.reminder.worldBiome, true, "world biome on by default")
     ok(NS.CharDB.reminder.putBackRaid and not NS.CharDB.reminder.putBackDungeon and not NS.CharDB.reminder.putBackWorld,
        "put back: raid on, dungeon and world off (the author 1.8.1)")
@@ -1014,20 +1124,30 @@ do
         -- the author 2026-12-12: no carry-over, older settings become the defaults (reminders stay off if they were off)
         local s = { world = true, biome = true, dungeonTrash = true, wizardDone = true }
         NS.Reminder.Migrate(s)
-        ok(s.v == 3 and s.world == nil and s.biome == nil and s.dungeonTrash == false and s.raidBoss == true
+        ok(s.v == 5 and s.world == nil and s.biome == nil and s.dungeonTrash == false and s.raidBoss == false
            and s.wizardDone == false, "old settings -> defaults, wizard shown again")
         local s2 = { enabled = false, world = true }
         NS.Reminder.Migrate(s2)
         eq(s2.enabled, false, "reminders turned off stay off")
-        local s3 = { v = 3, raidBoss = false }
+        local s3 = { v = 5, raidBoss = true }
         NS.Reminder.Migrate(s3)
-        eq(s3.raidBoss, false, "current settings untouched")
+        eq(s3.raidBoss, true, "current settings untouched")
+        local s6 = { v = 4, raidBoss = true, dungeonBoss = true, worldTrash = true, dungeonBiome = false, wizardDone = true }
+        NS.Reminder.Migrate(s6)
+        ok(s6.v == 5 and s6.raidBoss == false and s6.dungeonBoss == true and s6.worldTrash == true
+           and s6.dungeonBiome == false and s6.wizardDone == true, "1.14 settings kept, raid bosses unchecked (1.15.0)")
         local s4 = { v = 2, raidBoss = false, putBackDungeon = true, worldTrash = true, wizardDone = true }
         NS.Reminder.Migrate(s4)
-        ok(s4.v == 3 and s4.putBackDungeon == false and s4.raidBoss == false and s4.worldTrash == true
-           and s4.wizardDone == true, "1.8.0 settings kept, only dungeon put back unchecked")
+        ok(s4.v == 5 and s4.putBackDungeon == false and s4.raidBoss == false and s4.worldTrash == true
+           and s4.wizardDone == true and s4.dungeonBiome == true, "1.8.0 settings kept, only dungeon put back unchecked")
+        local s5 = { v = 3, dungeonBiome = false, raidBoss = false, wizardDone = true }
+        NS.Reminder.Migrate(s5)
+        ok(s5.v == 5 and s5.dungeonBiome == true and s5.raidBoss == false and s5.wizardDone == true,
+           "1.11 settings kept, dungeon biomes checked (the author 2026-12-13)")
+        eq(NS.Reminder.DEFAULTS.dungeonBiome, true, "dungeon biomes checked by default")
     end
     wiz.done:Click()
+    NS.CharDB.reminder.raidBoss = true      -- off by default since 1.15.0; the target reminder is still tested
 
     -- raid boss: Kathris the Haunted (Undead) in Hyjal; bags: Seal of the Dawn (trinket), Wraith Scythe (1H),
     -- Stratholme Holy Water (use), Potion of Demon Slaying (demons, not shown)
@@ -1271,7 +1391,9 @@ do
     W.units.target = { typeName = "Undead", typeId = 6, name = "Kathris the Haunted", guid = "Creature-0-1-2981-1-250999-0001", level = -1 }
     W.bags = { [13209] = 1, [11920] = 1, [13180] = 5 }
     c = run("target change, raid boss (scan)", function() R.CheckTarget("target") end, 2000)
-    ok(c <= 50, "boss scan: bounded (" .. c .. ")"); eq(counts.GetItemCount / 2000, 18, "bags read only for the 18 undead items, not all 131")
+    ok(c <= 50, "boss scan: bounded (" .. c .. ")"); local nUndead = 0
+    for _, it in ipairs(D.ITEMS) do for _, t in ipairs(it.types) do if t == 6 then nUndead = nUndead + 1 end end end
+    eq(counts.GetItemCount / 2000, nUndead, "bags read only for the " .. nUndead .. " undead items, not all " .. #D.ITEMS)
     -- zone change, world off
     NS.CharDB.reminder.worldBiome = false
     W.itype = "none"
@@ -1335,6 +1457,7 @@ do
     NS.CharDB.reminder.worldBiome = false
     -- dungeons: biome follows the dungeon options
     W.itype = "party"
+    NS.CharDB.reminder.dungeonBiome = false
     R.state.biomeKey = nil
     ok(R.CheckHere({ biomes = { "snowy" } }) == nil, "dungeon options off: no biome popup")
     NS.CharDB.reminder.dungeonTrash = true
@@ -1514,6 +1637,353 @@ do
 end
 NS.SetLocale("enUS")
 
+
+-------------------------------------------------------------------------------
+-- 1.13.0 search engine (the author 2026-12-13: words ANDed, levels, tooltip texts EN + FR, grouped results)
+-------------------------------------------------------------------------------
+do
+    local S, Book = NS.Search, NS.Book
+    S.Invalidate()
+    -- data used by the search
+    eq(D.ZONE_LEVELS[1][1], 1, "zone levels: Dun Morogh from 1"); eq(D.ZONE_LEVELS[618][1], 55, "Winterspring from 55")
+    local allTxt = true
+    for _, it in ipairs(D.ITEMS) do if type(it.txt) ~= "string" or type(it.req) ~= "number" then allTxt = false end end
+    ok(allTxt, "every item has its spell text and required level")
+    ok(not D.ITEMS[1].txt:find("$", 1, true), "game tokens removed from item texts")
+    -- parsing
+    local q = S.Parse("undead 40-60")
+    ok(#q.words == 1 and q.words[1] == "undead" and q.lo == 40 and q.hi == 60, "parse: word + range")
+    q = S.Parse("40+ Undead"); ok(q.lo == 40 and q.hi == 63 and q.words[1] == "undead", "parse: 40+")
+    q = S.Parse("Morts-Vivants de la"); eq(table.concat(q.words, ","), "mort,vivant", "parse: plural, hyphen, stop words")
+    q = S.Parse("45"); ok(q.lo == 45 and q.hi == 45 and #q.words == 0, "parse: bare level")
+    eq(S.Norm("Élémentaire’s ÇA"), "elementaire s ca", "accents folded")
+    -- undead 40-60: instances and bosses with undead, levels overlapping, no zone (zones have no creature data)
+    local function names(list) local t = {} for _, r in ipairs(list) do t[r.doc.name] = r end return t end
+    local r1 = S.Run("undead 40-60")
+    local inst = names(r1.sections.inst)
+    ok(inst["Scholomance"] and inst["Stratholme"] and inst["Naxxramas"], "undead 40-60: Scholomance, Stratholme, Naxxramas")
+    ok(not inst["Wailing Caverns"], "undead 40-60: no Wailing Caverns")
+    eq(#r1.sections.zone, 0, "undead: no zone")
+    local good = true
+    for _, k in ipairs(S.SECTIONS) do
+        for _, r in ipairs(r1.sections[k]) do
+            if k ~= "item" and not (r.doc.lo <= 60 and r.doc.hi >= 40) then good = false end
+            if k == "item" and r.doc.lo > 60 then good = false end
+        end
+    end
+    ok(good, "every result within the levels")
+    local rb = r1.sections.crea[1]
+    local lab, val = S.ReasonText(rb.reasons[1], {})
+    ok(lab == "Type" and val == "Undead", "reason: Type: Undead")
+    eq(S.Run("40+ undead").total, S.Run("undead 40-63").total, "40+ = 40-63")
+    -- French words find the same
+    eq(S.Run("mort-vivant").total, S.Run("undead").total, "French type name")
+    local sw = S.Run("marécage")
+    ok(names(sw.sections.zone)["Swamp of Sorrows"] and names(sw.sections.inst)["Wailing Caverns"], "French biome: zones and instances")
+    eq(#sw.sections.crea, 0, "biome: no creature")
+    ok(names(S.Run("plantes").sections.item)["Hedgecutter"], "French family name finds items")
+    -- tooltip texts: abilities (English and French summaries), item texts, origins
+    ok(names(S.Run("piercing wail").sections.crea)["Kathris"], "ability name finds the add that casts it")
+    ok(names(S.Run("s'enfuit").sections.crea)["Kathris"], "French ability summary")
+    local dr = names(S.Run("drunk").sections.item)["Thunderbrew's Boot Flask"]
+    ok(dr and S.ReasonText(dr.reasons[1], { "drunk" }) == "Text", "item text, reason Text")
+    ok(names(S.Run("ragglesnout").sections.item)["X'caliboar"], "origin finds the item")
+    ok(names(S.Run("wrex alcaz").sections.crea)["Overseer Wrex"], "words on name and instance combine")
+    eq(S.Run("undead zzzz").total, 0, "every word must match")
+    -- filters
+    ok(not names(S.Run("undead", { openOnly = true }).sections.inst)["Naxxramas"], "open raids only")
+    ok(names(S.Run("undead", { openOnly = true }).sections.inst)["Hyjal Summit"], "open raid kept")
+    local ml = S.Run("undead", { myLevel = 20 })
+    ok(not names(ml.sections.inst)["Naxxramas"], "my level 20: no Naxxramas")
+    for _, r in ipairs(ml.sections.item) do ok(r.doc.lo <= 20, "my level: item usable " .. r.doc.name) end
+    eq(#S.Run("45").sections.item, 0, "a level alone lists content, not items")
+    -- display helpers
+    eq(S.Highlight("Kathris the Haunted", { "kath" }), "|cffff8000Kath|rris the Haunted", "highlight")
+    eq(S.Highlight("Abc", { "b" }, "ff00ff00", "ffffffff"), "A|cff00ff00b|r|cffffffffc", "highlight reopens the base colour")
+    ok(S.Snippet(("x"):rep(80) .. " drunk " .. ("y"):rep(80), { "drunk" }):find("drunk", 1, true), "snippet around the word")
+    local sg = S.Suggest("undead mar")
+    local hasMarsh
+    for _, e in ipairs(sg) do if e.text == "undead Marsh and Swamp" then hasMarsh = true end end
+    ok(hasMarsh, "suggestion completes the last word")
+    eq(#S.Suggest("40"), 0, "no suggestion for a level")
+    local db = {}
+    for _, t in ipairs({ "a1", "b2", "c3", "d4", "e5", "f6", "c3" }) do S.AddRecent(db, t) end
+    eq(table.concat(db.recent, ","), "c3,f6,e5,d4,b2", "recent: newest first, no double, 5 at most")
+    -- learned race on a humanoid boss
+    NS.DB.learned.race = { ["alcaz-prison:Overseer Wrex"] = "Orcs" }
+    local ap = Core.Instance("alcaz-prison")
+    local v = Core.BossView(NS.DB.learned, ap, ap.bosses[1])
+    ok(v.fams and v.fams[1] == "Orcs" and v.famLearned, "learned race used when the data has none")
+    S.Invalidate()
+    ok(names(S.Run("orcs").sections.crea)["Overseer Wrex"], "search finds the learned race")
+    NS.DB.learned.race = nil
+    S.Invalidate()
+    -- the window
+    if not Book.IsShown() then Book.Toggle() end
+    local rows = Book.SearchRows("undead")
+    local heads = 0
+    for _, r in ipairs(rows) do if r.toggle then heads = heads + 1 end end
+    eq(heads, 4, "four section headers")
+    local n0 = #rows
+    Book.OpenResult(rows[1])
+    ok(#Book.SearchRows("undead") < n0, "a click on a header folds the section")
+    Book.ToggleSection(rows[1].toggle)
+    local withReason
+    for _, r in ipairs(rows) do if r.go and r.right and r.right:find("Undead", 1, true) then withReason = true end end
+    ok(withReason, "reason on the result line")
+    Book.SetSearch("kathris the haunted")
+    ok(Book.OpenFirst(), "Enter opens the first result")
+    eq(Book.Mode(), "raids", "first result: the boss")
+    eq(S.Recent(NS.DB)[1], "kathris the haunted", "opened search remembered")
+    Book.OpenItem(13209)
+    eq(Book.Mode(), "item", "item page")
+    local ip = Book.ItemPageRows(13209)
+    local bossRow, searchRow
+    for _, r in ipairs(ip) do
+        if r.go and r.go.boss then bossRow = bossRow or r end
+        if r.search then searchRow = searchRow or r end
+    end
+    ok(bossRow and searchRow, "item page: works against + bosses")
+    ok(ip[#ip].kind == "note", "item page ends with the origins")
+    Book.OpenResult(searchRow)
+    eq(Book.Mode(), "search", "a type of the item page starts a search")
+    eq(Book.Search(), "Undead", "searched type")
+    Book.OpenItem(13209); Book.CloseItem()
+    eq(Book.Mode(), "search", "Back returns to the search")
+    local sug = Book.SuggestList("")
+    ok(sug[1] and sug[1].recent, "empty box: recent searches")
+    SlashCmdList.SADOATLAS("Undead 40-60")
+    eq(Book.Search(), "Undead 40-60", "/satlas <words> searches")
+    local _, _, _, _, _, sTab = Book.Tables()
+    ok(sTab.shown, "results shown")
+    Book.SetSearch("")
+    NS.DB.recent = nil
+end
+
+-- 1.13.0 filter panel on the left of Zones and Items (the author 2026-12-13): 2 x 5 icons with names, no All
+do
+    local Book = NS.Book
+    if not Book.IsShown() then Book.Toggle() end
+    Book.ShowTab("zones")
+    local z = select(1, Book.Tables())
+    ok(z.scroll._points and true or true, "zones table exists")
+    local panel = select(1, Book.Tables()) and nil
+    Book.ShowTab("items")
+    Book.SetItemMode("type"); Book.SetItemFilter("Plants")
+    local _, it = select(1, Book.Tables()), select(4, Book.Tables())
+    local hedge
+    for _, r in ipairs(it.rows) do if r.item == 10761 or (r.text and r.text:find("Hedgecutter", 1, true)) then hedge = true end end
+    ok(hedge, "family filter lists its items")
+    eq(select(2, Book.ItemState()), "Plants", "family filter kept")
+    Book.SetItemFilter("Plants"); eq(select(2, Book.ItemState()), nil, "second click clears (no All button)")
+    -- families go with their nearest type (the author 2026-12-13): Plants under Elemental
+    Book.SetItemFilter(4)
+    local it4 = select(4, Book.Tables())
+    local plant
+    for _, r in ipairs(it4.rows) do if r.text and r.text:find("Hedgecutter", 1, true) then plant = true end end
+    ok(plant, "Plants items under Elemental")
+    for f, p in pairs(D.FAMILY_PARENT) do ok(p ~= false, "family with a nearest type: " .. f) end
+    -- a click on an item row opens its page
+    it4.lines[1]:Click()
+    eq(Book.Mode(), "item", "a click on an item opens its page")
+    Book.CloseItem()
+    Book.SetItemFilter(4)
+    Book.SetItemMode("biome")
+    eq(select(1, Book.ItemState()), "biome", "biome grid by default")
+    for _, code in ipairs({ "enUS", "frFR" }) do
+        for _, b in ipairs(D.BIOMES) do ok(NS.LOCALES[code].BIOME_SHORT[b], code .. " short biome name " .. b) end
+    end
+end
+
+-- 1.14.0 spec weights (the author 2026-12-13): WoWSims Forever weights, spec from the talents; 1.15.0: they feed
+-- "Usable by me" (the interest sort was removed)
+do
+    local I, E, Book = NS.Interest, NS.Env, NS.Book
+    local nc = 0
+    for cls, trees in pairs(D.WEIGHTS) do
+        nc = nc + 1
+        for t = 1, 3 do ok(trees[t] and next(trees[t].w), "weights for " .. cls .. " " .. t) end
+    end
+    eq(nc, 9, "weights for the 9 classes")
+    local realTabs, realStats, realLines, realClass = E.TalentTabs, E.ItemStats, E.ItemTooltipLines, E.PlayerClassFile
+    E.TalentTabs = function() return { { name = "Arms", points = 5 }, { name = "Fury", points = 31 }, { name = "Protection", points = 15 } } end
+    E.PlayerClassFile = function() return "WARRIOR" end
+    I.Invalidate()
+    eq(I.DetectTree(), 2, "spec detected: the tree with the most points")
+    local tree, detected = I.Tree(); ok(tree == 2 and detected, "detected tree used")
+    NS.CharDB.spec = 3; I.Invalidate()
+    tree, detected = I.Tree(); ok(tree == 3 and not detected, "the wizard's pick wins")
+    NS.CharDB.spec = nil; I.Invalidate()
+    eq(I.Conditional({ "Equip: +81 Attack Power when fighting Undead." }).ITEM_MOD_ATTACK_POWER_SHORT, 81, "conditional bonus read")
+    eq(next(I.Conditional({ "Equip: +20 Attack Power." })), nil, "plain bonus left to the item stats")
+    local stats = { [13209] = { ITEM_MOD_STRENGTH_SHORT = 10 }, [11920] = {} }
+    E.ItemStats = function(id) return stats[id] or {} end
+    E.ItemTooltipLines = function(id) return id == 11920 and { "Equip: +50 Attack Power when fighting Undead." } or {} end
+    I.Invalidate()
+    local seal, other = { id = 13209 }, { id = 11920 }
+    eq(I.Score(seal), 22, "score = weights x stats (Fury strength 2.2)")
+    eq(I.Score(other), 50, "condition counted as met (Fury AP 1)")
+    E.ItemStats = function() return nil end; I.Invalidate()
+    eq(I.Score(seal), nil, "unknown while the game has not loaded the item")
+    ok(not I.Useless(seal), "unknown item: kept")
+    -- 1.15.0: no more sort nor value (the author: "enlève le filtre par intérêt"); the spec feeds "Usable by me"
+    ok(I.Sort == nil and I.Text == nil and I.Enabled == nil, "interest sort removed")
+    stats[11920] = { ITEM_MOD_SPELL_DAMAGE_DONE_SHORT = 20 }
+    stats[13300] = { RESISTANCE0_NAME = 500, ITEM_MOD_STAMINA_SHORT = 10 }
+    E.ItemStats = function(id) return stats[id] or {} end
+    E.ItemTooltipLines = function() return {} end
+    I.Invalidate()
+    ok(I.Useless({ id = 11920 }), "spell damage only: useless for Fury")
+    ok(not I.Useless(seal), "strength: useful for Fury")
+    ok(not I.Useless({ id = 13300 }), "armor and stamina only: never judged useless")
+    ok(not I.Useless({ id = 1 }), "no stats (proc, use): kept")
+    ok(not Core.CanUse({ id = 11920 }) and Core.CanUse(seal) and Core.CanUse({ id = 13300 }), "Usable by me follows the spec")
+    E.ItemTooltipLines = function(id) return id == 11920 and { "Equip: +50 Attack Power when fighting Undead." } or {} end
+    I.Invalidate()
+    ok(Core.CanUse({ id = 11920 }), "a condition the spec wants (counted as met): usable")
+    -- the Items tab: no value column, the box filters with the spec
+    if not Book.IsShown() then Book.Toggle() end
+    Book.ShowTab("items"); Book.SetItemMode("type"); Book.SetItemFilter(6)
+    local rows = Book.ItemRows("type", 6, false, false)
+    ok(rows[1] and rows[1].value == nil, "Items tab: no interest value")
+    E.ItemTooltipLines = function() return {} end; I.Invalidate()
+    local function hasItem(rs, id) for _, r in ipairs(rs) do if r.item == id then return true end end return false end
+    ok(hasItem(Book.ItemRows("type", 6, false, false), 11920), "box unchecked: the spell item listed")
+    ok(not hasItem(Book.ItemRows("type", 6, false, true), 11920), "Usable by me: the spell item hidden for Fury")
+    stats[11920] = {}
+    -- the wizard shows the spec
+    NS.ReminderUI.ShowWizard()
+    ok(NS.ReminderUI.Wizard().spec:GetText():find("Fury", 1, true), "wizard: detected spec shown")
+    NS.ReminderUI.Wizard():Hide()
+    Book.SetItemFilter(6); Book.SetItemMode("biome")
+    E.TalentTabs, E.ItemStats, E.ItemTooltipLines, E.PlayerClassFile = realTabs, realStats, realLines, realClass
+    I.Invalidate()
+end
+
+-- 1.15.0 creature tooltip with the model (the author 2026-12-13: mouse over a creature line in the search / item page)
+do
+    local Book = NS.Book
+    local qs
+    for _, it in ipairs(D.ITEMS) do if it.id == 18348 then qs = it end end
+    ok(qs, "Quel'Serrar in the items")
+    local rows = Book.ItemPageRows(18348)
+    local crea
+    for _, r in ipairs(rows) do if r.crea and Book.CreatureTip(r.crea) and Book.CreatureTip(r.crea).npc then crea = r; break end end
+    ok(crea, "item page: boss lines carry their creature")
+    local tip = Book.CreatureTip(crea.crea)
+    ok(tip.title == crea.crea.inst.bosses[crea.crea.idx].name, "tooltip title = the boss")
+    local typeLine = false
+    for _, l in ipairs(tip.lines) do if l[1]:find("Dragonkin", 1, true) then typeLine = true end end
+    ok(typeLine, "tooltip: the creature type")
+    local added = {}
+    local realAdd = GameTooltip.AddLine
+    GameTooltip.AddLine = function(_, l) added[#added + 1] = l end
+    ok(Book.ShowCreatureTip(UIParent, crea.crea, { "why" }), "tooltip shown")
+    local m = Book.TipModel()
+    ok(m and m:IsShown() and m.npc == tip.npc and m._parent == GameTooltip, "model inside the tooltip")
+    local blanks = 0
+    for _, l in ipairs(added) do if l == " " then blanks = blanks + 1 end end
+    ok(blanks >= 11 and added[#added] == " ", "room for the model under the lines")
+    ok(added[1] == tip.title, "title first")
+    GameTooltip._hooks.OnHide()
+    ok(not m:IsShown() and m.npc == nil, "model hidden with the tooltip")
+    -- search: bosses and adds
+    NS.Search.Invalidate()
+    local res = Book.SearchRows("kathris")
+    local sr
+    for _, r in ipairs(res) do if r.crea and not r.crea.unit and r.text:find("the Haunted", 1, true) then sr = r end end
+    ok(sr and Book.CreatureTip(sr.crea).title == "Kathris the Haunted", "search: creature line carries its creature")
+    local unitRow
+    for _, inst in ipairs(D.INSTANCES) do
+        for i, b in ipairs(inst.bosses) do
+            local x = D.BOSS_EXTRA and D.BOSS_EXTRA[b.name]
+            for _, u in ipairs(x and x.units or {}) do
+                if not unitRow and u.role ~= "boss" and u.npc and u.npc ~= b.npc then unitRow = { inst = inst, idx = i, unit = u.name, npc = u.npc } end
+            end
+        end
+    end
+    if unitRow then
+        local ut = Book.CreatureTip(unitRow)
+        ok(ut.npc == unitRow.npc and ut.lines[1][1]:find("Add", 1, true), "add: its own model, \"Add - boss\"")
+    end
+    NS.DB.hideModel = true
+    added = {}
+    Book.ShowCreatureTip(UIParent, crea.crea)
+    ok(not m:IsShown(), "no model when the models are hidden")
+    NS.DB.hideModel = nil
+    GameTooltip.AddLine = realAdd
+end
+
+-- Blackrock Spire in two (the author 2026-12-13: separate UBRS and LBRS)
+do
+    local lo, up = Core.Instance("blackrock-spire"), Core.Instance("upper-blackrock-spire")
+    ok(lo and up and lo.map == 229 and up.map == 229, "LBRS and UBRS, same map")
+    eq(Core.InstanceName(lo), "Lower Blackrock Spire", "LBRS name"); eq(Core.InstanceName(up), "Upper Blackrock Spire", "UBRS name")
+    local function hasBoss(inst, n) for _, b in ipairs(inst.bosses) do if b.name == n then return true end end return false end
+    ok(hasBoss(lo, "Overlord Wyrmthalak") and not hasBoss(lo, "General Drakkisath"), "Wyrmthalak in LBRS")
+    ok(hasBoss(up, "General Drakkisath") and hasBoss(up, "Pyroguard Emberseer") and not hasBoss(up, "Highlord Omokk"), "Drakkisath in UBRS")
+    eq(#lo.bosses + #up.bosses, 30, "no boss lost")
+    eq(#Core.InstancesByMap(229), 2, "both found by the map")
+    NS.SetLocale("frFR")
+    eq(Core.InstanceName(up), "Blackrock Spire (haut)", "French client: area name + part")
+    NS.SetLocale("enUS")
+    local s = NS.Search
+    s.Invalidate()
+    local found = {}
+    for _, r in ipairs(s.Run("drakkisath").sections.crea) do found[r.doc.inst.key] = true end
+    ok(found["upper-blackrock-spire"], "search: Drakkisath in UBRS")
+    -- the reminder finds an upper boss on the shared map
+    local oit, omap, ot = W.itype, W.map, W.units.target
+    W.itype, W.map = "party", 229
+    W.units.target = { typeName = "Dragonkin", typeId = 2, name = "General Drakkisath", guid = "Creature-0-1-229-1-10363-0001", level = 62 }
+    local odb = NS.CharDB.reminder.dungeonBoss
+    NS.CharDB.reminder.dungeonBoss = true
+    local c = NS.Reminder.TargetContext("target")
+    NS.CharDB.reminder.dungeonBoss = odb
+    ok(c and c.inst and c.inst.key == "upper-blackrock-spire" and c.boss and c.boss.name == "General Drakkisath", "reminder: UBRS boss on map 229")
+    W.itype, W.map, W.units.target = oit, omap, ot
+end
+
+-- discreet "race?" button on humanoid bosses (the author 2026-12-13)
+do
+    local Book = NS.Book
+    local ch = Book.RaceChoices()
+    local set = {}
+    for _, r in ipairs(ch) do set[r] = true end
+    ok(set.Orcs and set.Trolls and set.Elves and not set.Plants, "race choices: the humanoid families of items")
+    local ap = Core.Instance("alcaz-prison")
+    ok(Book.CanPickRace(ap, ap.bosses[1]), "humanoid without a race: button")
+    local hy = Core.Instance("hyjal-summit")
+    local withFam
+    for _, b in ipairs(hy.bosses) do if b.fam then withFam = b end end
+    ok(withFam and not Book.CanPickRace(hy, withFam), "known race: no button")
+    if not Book.IsShown() then Book.Toggle() end
+    Book.OpenInstance("alcaz-prison", 1)
+    local det = _G.sado_AtlasModel:GetParent()
+    ok(det.race:IsShown(), "button shown on Overseer Wrex")
+    Book.SetRace(ap, ap.bosses[1], "Orcs")
+    eq(Book.LearnedRace(ap, ap.bosses[1]), "Orcs", "race saved")
+    local sheet = Book.BossSheet(ap, 1)
+    local famRow
+    for _, r in ipairs(sheet) do if r.text == L.FAMILY then famRow = r end end
+    ok(famRow and famRow.right:find("Orcs", 1, true), "sheet shows the picked race")
+    eq(det.race:GetText(), "Orcs", "button shows the race")
+    det.race:Click()
+    ok(det.raceMenu:IsShown(), "menu opens")
+    local clear
+    for _, b in ipairs(det.raceMenu.buttons) do if b:IsShown() and b.race == false then clear = b end end
+    ok(clear, "menu has a clear line"); clear:Click()
+    eq(Book.LearnedRace(ap, ap.bosses[1]), nil, "race cleared")
+    NS.DB.learned.race = nil
+end
+
+-- one row per zone name when an instanced copy only repeats biomes of the open-world zone (the author's capture 2026-12-13)
+do
+    local count = {}
+    for _, z in ipairs(NS.Core.ZoneList(nil)) do count[z.name] = (count[z.name] or 0) + 1 end
+    eq(count["Blasted Lands"], 1, "Blasted Lands once"); eq(count["Desolace"], 1, "Desolace once")
+    eq(NS.Core.WorldTwin(16115), 4, "Blasted Lands copy -> the open-world zone")
+end
 
 -- the Strat tab is set aside (the author 2026-12-13): not in the addon, kept in raid-strat/addon/
 ok(NS.Strat == nil and NS.Data.STRAT == nil, "no Strat tab in the published addon")

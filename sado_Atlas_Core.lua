@@ -183,6 +183,44 @@ function Core.Wing(inst, key)
     for _, w in ipairs(inst.wings) do if w.key == key then return w end end
 end
 
+function Core.InstanceByArea(area)
+    for _, inst in ipairs(D.INSTANCES) do if inst.area == area then return inst end end
+end
+
+-- a dungeon, or a raid open on Forever (D.AVAILABLE_RAIDS)
+function Core.IsOpen(inst)
+    return inst.kind ~= "raid" or (D.AVAILABLE_RAIDS and D.AVAILABLE_RAIDS[inst.key]) and true or false
+end
+
+-- the name shown for an instance: its area's (localized), else the data's
+-- An instance cut in two (Blackrock Spire: part = "lower" | "upper", the author 2026-12-13): its English name, or the
+-- client's area name + "(lower)" / "(upper)" in the client's language.
+function Core.InstanceName(inst)
+    if inst.part then
+        local L = NS.L
+        if L.LANG == "en" or not (inst.area and D.AREAS[inst.area]) then return inst.name end
+        return Core.AreaName(inst.area) .. " (" .. (inst.part == "upper" and L.PART_UPPER or L.PART_LOWER) .. ")"
+    end
+    return (inst.area and D.AREAS[inst.area]) and Core.AreaName(inst.area) or inst.name
+end
+
+-- every instance of a map (Blackrock Spire: lower and upper share map 229)
+function Core.InstancesByMap(map)
+    local out = {}
+    for _, inst in ipairs(D.INSTANCES) do if inst.map == map then out[#out + 1] = inst end end
+    return out
+end
+
+-- every biome of an instance: its zone and all its wings, in D.BIOMES order
+function Core.InstanceBiomes(inst)
+    local out, seen = {}, {}
+    local function add(list) for _, b in ipairs(list or {}) do if not seen[b] then seen[b] = true; out[#out + 1] = b end end end
+    if inst.area then add(Core.AreaOwnBiomes(inst.area)) end
+    for _, w in ipairs(inst.wings or {}) do if w.area then add(Core.AreaOwnBiomes(w.area)) end end
+    table.sort(out, function(a, c) return (ORDER[a] or 99) < (ORDER[c] or 99) end)
+    return out
+end
+
 -- Sorted instances: raids first, then dungeons, each by name.
 function Core.SortedInstances()
     local l = {}
@@ -192,6 +230,23 @@ function Core.SortedInstances()
         return a.name < b.name
     end)
     return l
+end
+
+-- an open-world zone (map 0 / 1) of the same name holding all the biomes of this instanced copy, if any
+function Core.WorldTwin(id)
+    local a = area(id)
+    if not a or a[3] == 0 or a[3] == 1 then return nil end
+    for oid, o in pairs(D.AREAS) do
+        if oid ~= id and o[2] == 0 and o[1] == a[1] and (o[3] == 0 or o[3] == 1) then
+            local all = true
+            for _, b in ipairs(a[4]) do
+                local found = false
+                for _, c in ipairs(o[4]) do if c == b then found = true end end
+                if not found then all = false end
+            end
+            if all then return oid end
+        end
+    end
 end
 
 -- Top-level areas (zones, cities, instances) with their own biomes, filtered by biome, sorted by name.
@@ -224,7 +279,10 @@ function Core.ZoneList(filter)
                     for _, b in ipairs(Core.Biomes(id, s.id)) do if b == filter then match = true end end
                 end
             end
-            -- same name and same biomes on another map (Naxxramas, Warsong Gulch): show once
+            -- same name and same biomes on another map (Naxxramas, Warsong Gulch): show once. A copy on an instanced map
+            -- whose biomes the open-world zone already has (Blasted Lands 16115, Desolace 16017, the author's capture
+            -- 2026-12-13) is left out too.
+            if match and not seen[key] and Core.WorldTwin(id) then match = false end
             if match and not seen[key] then
                 seen[key] = true
                 out[#out + 1] = { id = id, name = name, biomes = all, subs = subs }
@@ -268,10 +326,16 @@ function Core.LearnUnit(db, unit, here, encounterID)
     return npc, rec
 end
 
+-- key of a boss in the saved variables: "instance key:boss name"
+function Core.BossKey(inst, boss) return inst.key .. ":" .. boss.name end
+
 -- A boss as shown in the atlas: data first, what was learned in game fills the gaps.
 -- Returns { types = {ids} | nil, typeSrc, wingName, wingArea, learnedSub }.
 function Core.BossView(db, inst, boss)
     local v = { types = boss.types, typeSrc = boss.src, fams = boss.fam }
+    -- a race picked by the player on a humanoid boss ("race?" button) when the data has none
+    local race = not boss.fam and db and db.race and db.race[Core.BossKey(inst, boss)]
+    if race then v.fams, v.famLearned = { race }, true end
     local learned = db and db.npcs and boss.npc and db.npcs[boss.npc]
     if not learned and db and db.npcs then
         for _, rec in pairs(db.npcs) do
@@ -388,6 +452,8 @@ function Core.ItemList(mode, filter)
         else
             if not filter then
                 if #it.types > 0 or #it.fam > 0 then out[#out + 1] = { item = it } end
+            elseif type(filter) == "string" then   -- a family (filter panel, 1.13.0)
+                if has(it.fam, filter) then out[#out + 1] = { item = it } end
             elseif has(it.types, filter) then
                 out[#out + 1] = { item = it }
             else
@@ -402,6 +468,46 @@ function Core.ItemList(mode, filter)
         return byName(a.item, b.item)
     end)
     return out
+end
+
+-- Items the player can use: classic class proficiencies (armor and weapon skills from the trainers, level 40 for
+-- mail / plate; Forever may differ: a hypothesis until seen in game). Item class 4 = armor, 2 = weapon (subclass ids:
+-- warcraft.wiki.gg ItemType). Any other class (consumables, trinkets...) is usable; an unknown item is kept.
+-- 1.15.0 (the author 2026-12-13): the detected spec too: an item whose stats are all for another spec is not
+-- usable (NS.Interest.Useless).
+local PROF = {
+    WARRIOR = { a = { 0, 1, 2, 3, 4, 6 }, w = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 13, 15, 16, 18 } },
+    PALADIN = { a = { 0, 1, 2, 3, 4, 6, 7 }, w = { 0, 1, 4, 5, 6, 7, 8 } },
+    HUNTER = { a = { 0, 1, 2, 3 }, w = { 0, 1, 2, 3, 6, 7, 8, 10, 13, 15, 16, 18 } },
+    ROGUE = { a = { 0, 1, 2 }, w = { 2, 3, 4, 7, 13, 15, 16, 18 } },
+    PRIEST = { a = { 0, 1 }, w = { 4, 10, 15, 19 } },
+    SHAMAN = { a = { 0, 1, 2, 3, 6, 9 }, w = { 0, 1, 4, 5, 10, 13, 15 } },
+    MAGE = { a = { 0, 1 }, w = { 7, 10, 15, 19 } },
+    WARLOCK = { a = { 0, 1 }, w = { 7, 10, 15, 19 } },
+    DRUID = { a = { 0, 1, 2, 8 }, w = { 4, 5, 10, 13, 15 } },
+}
+Core.PROF = PROF
+local LEVEL40 = { [3] = { HUNTER = true, SHAMAN = true }, [4] = { WARRIOR = true, PALADIN = true } }
+
+function Core.CanUse(it)
+    local E = NS.Env
+    local cls = E.PlayerClassFile and E.PlayerClassFile()
+    local p = cls and PROF[cls]
+    if not p then return true end
+    local c, sc = E.ItemClass(it.id)
+    if c ~= 2 and c ~= 4 then return true end
+    local list = c == 4 and p.a or p.w
+    if not has(list, sc) then return false end
+    local lv = c == 4 and LEVEL40[sc]
+    if lv and lv[cls] and (E.PlayerLevel() or 60) < 40 then return false end
+    if NS.Interest and NS.Interest.Useless(it) then return false end
+    return true
+end
+
+-- in the bags or worn
+function Core.Owned(it)
+    local E = NS.Env
+    return (E.GetItemCount(it.id) or 0) > 0 or (E.IsEquippedItem(it.id) and true or false)
 end
 
 -- Instances for the cards: kind "raid" | "dungeon". Raids: open ones first (D.AVAILABLE_RAIDS), then, with

@@ -102,6 +102,26 @@ def main(out_path):
         raids.append(dict(key=inst["key"], name=inst["name"], kind=inst["kind"], forever=inst["forever"],
                           size=RAID_SIZE.get(inst["map"]) if inst["kind"] == "raid" else None, map=inst["map"], area=inst["area"], levels=inst["levels"], wings=[],
                           bosses=bosses))
+    # Blackrock Spire in two (the author 2026-12-13: "séparer UBRS et LBRS"): same map 229 and area 1583, the bosses
+    # split by the classic layout (wowhead classic zone guides; Firebrand rares and Mor Grayhoof placement: hypothesis).
+    # LBRS keeps the old key so saved reminders stay; UBRS gets its own.
+    UBRS = {"Pyroguard Emberseer", "Solakar Flamewreath", "Jed Runewatcher", "Goraluk Anvilcrack", "Warchief Rend Blackhand",
+            "Gyth", "The Beast", "General Drakkisath", "Lord Valthalak", "Firebrand Legionnaire", "Firebrand Pyromancer",
+            "Blackhand Assassin"}
+    for i, r in enumerate(raids):
+        if r["key"] == "blackrock-spire":
+            names = {b["name"] for b in r["bosses"]}
+            missing = UBRS - names
+            if missing:
+                sys.exit("UBRS split: bosses not in Blackrock Spire: %s" % sorted(missing))
+            upper = dict(r, key="upper-blackrock-spire", name="Upper Blackrock Spire", size=10, part="upper", levels=[48, 58, 60],
+                         bosses=[b for b in r["bosses"] if b["name"] in UBRS])
+            lower = dict(r, name="Lower Blackrock Spire", part="lower", levels=[48, 55, 60],
+                         bosses=[b for b in r["bosses"] if b["name"] not in UBRS])
+            raids[i:i + 1] = [lower, upper]
+            break
+    else:
+        sys.exit("UBRS split: no blackrock-spire instance")
     for r in raids_spec.RAIDS:
         wings = [w["key"] for w in r["wings"]]
         bosses = []
@@ -143,6 +163,15 @@ def main(out_path):
         w("    [%d] = { %s, %d, %d, { %s } }," % (a, lua_str(v["name"]), v["parent"] or 0, v["map"],
                                                   ", ".join(lua_str(b) for b in bs)))
     w("}")
+    zl = load("zone_levels.json")["levels"]
+    w("-- [areaID] = { min level, max level } of top-level areas (wowhead.com/forever/zones, read 2026-12-13; see src/zone_levels.json).")
+    w("-- Areas missing here have no level on Wowhead either (new Forever zones, cities of their own map...).")
+    w("D.ZONE_LEVELS = {")
+    for a in sorted(areas):
+        lv = zl.get(str(a))
+        if lv and not areas[a]["parent"]:
+            w("    [%d] = { %d, %d }," % (a, lv[0], lv[1]))
+    w("}")
     w("-- instances: key, name, kind, forever, size, map, area, levels, wings, bosses")
     w("-- boss: { name, npc, role, wing, wingGuess (wing deduced, a wing learned in game wins), types (CreatureType ids), source of the types, encounter,")
     w("--         fam (families / races confirmed by the author 2026-12-11, raids_spec.FAMILIES) }")
@@ -153,6 +182,8 @@ def main(out_path):
             lua_str(r["key"]), lua_str(r["name"]), lua_str(r["kind"]), "true" if r["forever"] else "false",
             r["size"] if r["size"] else "nil", r["map"] if r["map"] is not None else "nil",
             r["area"] if r["area"] is not None else "nil"))
+        if r.get("part"):
+            w("        part = %s," % lua_str(r["part"]))
         w("        levels = { %s }," % ", ".join(str(x) for x in r["levels"]))
         w("        wings = {")
         for wg in r["wings"]:

@@ -11,14 +11,16 @@ local R = {}
 NS.Reminder = R
 
 -- the author 2026-12-12 (1.8.0): one option per place x kind: Raid / Dungeon / Open World x Boss / Biome / Trash; "Only elite"
--- on dungeon and world trash; put back (after a boss only) per place. On by default: Raid Boss, Raid Biome, Open World
+-- on dungeon and world trash; put back (after a boss only) per place. On by default (1.15.0): Raid, Dungeon and Open World
 -- Biome, Maybe, Consumables, put back after raid and dungeon bosses. No migration (the author): older settings are replaced
 -- by these defaults once (SETTINGS_V).
-R.SETTINGS_V = 3
+-- 1.15.0 (the author 2026-12-13): target reminders off by default, they likely fail on the API restrictions (secret
+-- values in combat and in some instances); only the biomes stay checked.
+R.SETTINGS_V = 5
 R.DEFAULTS = {
-    enabled = true, v = 3, wizardDone = false,
-    raidBoss = true, raidBiome = true, raidTrash = false,
-    dungeonBoss = false, dungeonBiome = false, dungeonTrash = false, dungeonTrashElite = true,
+    enabled = true, v = 5, wizardDone = false,
+    raidBoss = false, raidBiome = true, raidTrash = false,
+    dungeonBoss = false, dungeonBiome = true, dungeonTrash = false, dungeonTrashElite = true,
     worldBoss = false, worldBiome = true, worldTrash = false, worldTrashElite = true,
     maybe = true, consumables = true,
     putBackRaid = true, putBackDungeon = false, putBackWorld = false,
@@ -30,7 +32,11 @@ local PUTBACK = { raid = "putBackRaid", dungeon = "putBackDungeon", world = "put
 function R.Migrate(s)
     if type(s) ~= "table" or s.v == R.SETTINGS_V then return end
     -- 1.8.0 -> 1.8.1: keep the player's choices, only the new default for dungeon put back (the author 2026-12-12)
-    if s.v == 2 then s.putBackDungeon = false; s.v = 3; return end
+    if s.v == 2 then s.putBackDungeon = false; s.v = 3 end
+    -- 1.11.x -> 1.12: dungeon biomes checked by default (the author 2026-12-13), the rest kept
+    if s.v == 3 then s.dungeonBiome = true; s.v = 4 end
+    -- 1.14 -> 1.15: raid boss reminders off (new default), the rest kept
+    if s.v == 4 then s.raidBoss = false; s.v = 5; return end
     local enabled = s.enabled
     for k in pairs(s) do s[k] = nil end
     for k, v in pairs(R.DEFAULTS) do s[k] = v end
@@ -98,8 +104,13 @@ function R.TargetContext(unit)
     local npc = Core.NpcFromGUID(E.UnitGUID(unit))
     local name = E.UnitName(unit)
     if E.IsSecret(name) then name = nil end
-    local inst = Core.InstanceByMap(E.GetInstanceMap())
-    local boss = inst and R.FindBoss(inst, npc, name)
+    -- every instance of the map (Blackrock Spire lower / upper share one)
+    local inst, boss
+    for _, i in ipairs(Core.InstancesByMap(E.GetInstanceMap())) do
+        boss = R.FindBoss(i, npc, name)
+        if boss then inst = i; break end
+        inst = inst or i
+    end
     -- a known boss counts even while it is not attackable yet (talked to before the pull, still friendly)
     if not boss and not E.UnitCanAttack(unit) then return nil end
     local info = Core.UnitInfo(unit)
@@ -119,7 +130,7 @@ function R.TargetContext(unit)
     if boss then types = Core.BossView(NS.DB and NS.DB.learned, inst, boss).types end
     if (not types or #types == 0) and info.typeId then types = { info.typeId } end
     -- families: confirmed by hand for the bosses; else read from the model (experimental), only once a scope is on
-    local fams = boss and boss.fam
+    local fams = boss and Core.BossView(NS.DB and NS.DB.learned, inst, boss).fams   -- data or a learned race
     if not fams then
         local f = Core.UnitFamilies(unit)
         if #f > 0 then fams = f end

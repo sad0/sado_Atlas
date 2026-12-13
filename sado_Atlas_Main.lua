@@ -91,6 +91,59 @@ NS.Env = {
         return n or UnitName("player"), (r and r ~= "" and r) or (GetRealmName and GetRealmName()) or "?"
     end,
     PlayerClass = function() return (UnitClass("player")) end,
+    PlayerClassFile = function() return (select(2, UnitClass("player"))) end,
+    PlayerLevel = function() return UnitLevel("player") end,
+    -- talent trees of the active group: { { name, points } }. GetTalentTabInfo: classic order (name, icon, points)
+    -- or the modern one (id, name, description, icon, points); both read.
+    TalentTabs = function()
+        local out = {}
+        local n = GetNumTalentTabs and GetNumTalentTabs() or 0
+        for i = 1, n do
+            local a, b, c, d, e = GetTalentTabInfo(i)
+            if type(a) == "number" then out[i] = { name = b, points = tonumber(e) or 0 }
+            else out[i] = { name = a, points = tonumber(c) or 0 } end
+        end
+        return out
+    end,
+    -- GetItemStats of an item id (nil while the item is not in the cache)
+    ItemStats = function(id)
+        local f = (C_Item and C_Item.GetItemStats) or GetItemStats
+        if not f then return nil end
+        local link = select(2, NS.Env.GetItemInfo(id))
+        if not link then return nil end
+        return f(link) or {}
+    end,
+    -- the tooltip text lines of an item (C_TooltipInfo, else a hidden tooltip)
+    ItemTooltipLines = function(id)
+        local out = {}
+        if C_TooltipInfo and C_TooltipInfo.GetItemByID then
+            local data = C_TooltipInfo.GetItemByID(id)
+            for _, l in ipairs(data and data.lines or {}) do if l.leftText then out[#out + 1] = l.leftText end end
+            return out
+        end
+        local tt = NS.scanTip
+        if not tt then
+            tt = CreateFrame("GameTooltip", "sado_AtlasScanTip", UIParent, "GameTooltipTemplate")
+            NS.scanTip = tt
+        end
+        tt:SetOwner(UIParent, "ANCHOR_NONE")
+        tt:ClearLines()
+        tt:SetHyperlink("item:" .. id)
+        for i = 1, tt:NumLines() do
+            local fs = _G["sado_AtlasScanTipTextLeft" .. i]
+            local t = fs and fs:GetText()
+            if t then out[#out + 1] = t end
+        end
+        tt:Hide()
+        return out
+    end,
+    -- item class / subclass ids without the item cache
+    ItemClass = function(id)
+        local f = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+        if not f then return nil end
+        local _, _, _, _, _, c, sc = f(id)
+        return c, sc
+    end,
     InstanceType = function() return (select(2, GetInstanceInfo())) end,
     InCombat = function()
         return (InCombatLockdown and InCombatLockdown()) or (UnitAffectingCombat and UnitAffectingCombat("player")) or false
@@ -384,6 +437,10 @@ ev:SetScript("OnEvent", function(_, event, ...)
                               "GET_ITEM_INFO_RECEIVED", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED" }) do
             ev:RegisterEvent(e)
         end
+        -- talent changes (the interest sort follows the spec); names differ between client generations: pcall
+        for _, e in ipairs({ "CHARACTER_POINTS_CHANGED", "PLAYER_TALENT_UPDATE", "ACTIVE_TALENT_GROUP_CHANGED" }) do
+            pcall(ev.RegisterEvent, ev, e)
+        end
     elseif event == "PLAYER_ENTERING_WORLD" then
         Core.BuildIndex()       -- area names are in the client's language once the world is loaded
         NS.UpdateHere()
@@ -415,7 +472,11 @@ ev:SetScript("OnEvent", function(_, event, ...)
         currentEncounter = nil
         local back = NS.Reminder.OnEncounterEnd()
         if back then NS.ReminderUI.ShowPutBack(back) end
+    elseif event == "CHARACTER_POINTS_CHANGED" or event == "PLAYER_TALENT_UPDATE" or event == "ACTIVE_TALENT_GROUP_CHANGED" then
+        NS.Interest.Invalidate()
+        if NS.Book and NS.Book.IsShown() then NS.Book.Refresh() end
     elseif event == "GET_ITEM_INFO_RECEIVED" then
+        NS.Interest.Invalidate()
         -- items load one by one: redraw the atlas once, a moment after the last one
         if not itemRefreshPending and NS.Book and NS.Book.IsShown() then
             itemRefreshPending = true
@@ -473,7 +534,8 @@ end
 
 SLASH_SADOATLAS1 = "/satlas"
 SlashCmdList.SADOATLAS = function(msg)
-    msg = (msg or ""):lower():match("^%s*(.-)%s*$")
+    local raw = (msg or ""):match("^%s*(.-)%s*$")
+    msg = raw:lower()
     if msg == "" then NS.Book.Toggle()
     elseif msg == "box" then NS.ToggleBox()
     elseif msg:match("^alpha") then
@@ -512,5 +574,6 @@ SlashCmdList.SADOATLAS = function(msg)
         box:SetPoint(DB.box.point, UIParent, DB.box.point, DB.box.x, DB.box.y)
         PlaceMini()
         Print(L.RESET_DONE)
+    elseif msg ~= "help" and #raw >= 2 then NS.Book.OpenSearch(raw)   -- /satlas <words>: search the atlas
     else Print(L.HELP) end
 end
