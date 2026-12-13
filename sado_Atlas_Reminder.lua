@@ -81,6 +81,10 @@ end
 function R.FindBoss(inst, npc, name)
     for i, b in ipairs(inst and inst.bosses or {}) do
         if (npc and b.npc == npc) or (name and b.name == name) then return b, i end
+        -- the other units of a multi-unit encounter (Council of Thorns, Time-Lost Battalion...)
+        if npc and b.npcs then
+            for _, n in ipairs(b.npcs) do if n == npc then return b, i end end
+        end
     end
     return nil
 end
@@ -89,14 +93,16 @@ end
 -- scope: raidBoss, dungeonBoss, dungeonTrash, world (raid trash: never, no option for it).
 function R.TargetContext(unit)
     local E = NS.Env
-    if not E.UnitExists(unit) or E.UnitIsPlayer(unit) or not E.UnitCanAttack(unit) then return nil end
+    if not E.UnitExists(unit) or E.UnitIsPlayer(unit) then return nil end
     if E.UnitIsDead(unit) then return nil end
-    local info = Core.UnitInfo(unit)
     local npc = Core.NpcFromGUID(E.UnitGUID(unit))
     local name = E.UnitName(unit)
     if E.IsSecret(name) then name = nil end
     local inst = Core.InstanceByMap(E.GetInstanceMap())
     local boss = inst and R.FindBoss(inst, npc, name)
+    -- a known boss counts even while it is not attackable yet (talked to before the pull, still friendly)
+    if not boss and not E.UnitCanAttack(unit) then return nil end
+    local info = Core.UnitInfo(unit)
     local level = E.UnitLevel(unit)
     -- open world boss: "boss" classification or "??" level (the author: rare elites are trash)
     local isBoss = boss ~= nil or info.classif == "worldboss" or level == -1
@@ -214,6 +220,25 @@ function R.CheckTarget(unit)
     state.shown[ctx.key] = true
     ctx.cands = cands
     return ctx
+end
+
+-- /satlas target: what the reminder makes of the target, without showing or remembering anything
+function R.Explain(unit)
+    local E, S = NS.Env, settings()
+    if not S.enabled then return "off (/satlas reminder)" end
+    if E.InCombat() then return "in combat: never" end
+    local ctx, why = R.TargetContext(unit or "target")
+    if not ctx then return "no (" .. tostring(why or "not a target for it") .. ")" end
+    local t = {}
+    for i, v in ipairs(ctx.types) do t[i] = tostring(v) end
+    local out = ("%s, %s, types {%s}, families {%s}"):format(ctx.boss and ("boss " .. ctx.boss.name) or ctx.name, ctx.scope,
+        table.concat(t, ","), table.concat(ctx.fams or {}, ","))
+    if not scopeOn(ctx.scope) then return out .. ": option off" end
+    if not R.IsTracked("boss", ctx.key) then return out .. ": skipped for good (atlas checkbox)" end
+    if state.skipTry[ctx.key] or state.shown[ctx.key] then return out .. ": already shown for this try" end
+    local here = NS.here or {}
+    local n = #R.Candidates(ctx.types, here.biomes, ctx.fams, S[ctx.place .. "Biome"] and true or false)
+    return out .. (n > 0 and (": popup, %d item(s)"):format(n) or ": no matching item in the bags")
 end
 
 function R.BiomeKey(biomes)

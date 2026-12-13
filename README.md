@@ -2,10 +2,10 @@
 
 *English below.*
 
-Addon pour **WoW Forever** : les **biomes** de la zone où tu es, le **type** de ta cible, et un atlas des zones, donjons, raids, boss et objets situationnels (objets qui marchent dans un biome ou contre un type d'ennemi).
+Addon pour **WoW Forever** : les **biomes** de la zone où tu es et un atlas des zones, donjons, raids, boss et objets situationnels (objets qui marchent dans un biome ou contre un type d'ennemi).
 
 ## Ce que ça fait
-- **Petite boîte** : les biomes de la zone ou de l'aile actuelle, avec leurs icônes, et le type de ta cible (élémentaire, démon…). Déplaçable, verrouillable, transparente quand la souris n'est pas dessus.
+- **Petite boîte** : les biomes de la zone ou de l'aile actuelle, avec leurs icônes. Déplaçable, verrouillable, transparente quand la souris n'est pas dessus.
 - **Atlas** (`/satlas` ou bouton de la minicarte) :
   - **Zones** : chaque zone et sous-zone avec ses biomes, filtrables par biome.
   - **Donjons / Raids** : la liste des boss par aile, avec le type, la famille et les biomes de chacun. Pour les raids Forever (Hyjal Summit, The Barrow Deeps, Onyxia), il y a aussi les modèles 3D de chaque ennemi et ses capacités au survol.
@@ -22,7 +22,7 @@ Addon pour **WoW Forever** : les **biomes** de la zone où tu es, le **type** de
 `/satlas` atlas · `/satlas box` boîte · `/satlas lock` verrouiller · `/satlas alpha 50` opacité · `/satlas minimap` bouton · `/satlas setup` rappels et profils · `/satlas reminder` rappels on/off · `/satlas icons` icônes · `/satlas reset` positions
 
 ## À savoir
-- En combat, le jeu masque le type des PNJ aux addons. La boîte garde le type lu avant le pull. Une cible prise en plein combat affiche « type masqué ».
+- Pour les boss de raid, le type et la famille viennent de l'atlas, pas du jeu : le rappel marche même si le jeu masque le type.
 - Les biomes viennent des données du jeu. Les ailes de The Barrow Deeps marquées `??` sont des hypothèses : l'addon apprend la bonne aile quand tu cibles le boss.
 - Les retours sont bienvenus : Discord **_sad0**.
 
@@ -30,9 +30,9 @@ Addon pour **WoW Forever** : les **biomes** de la zone où tu es, le **type** de
 
 # sado_Atlas (English)
 
-Addon for **WoW Forever**: the **biomes** of the zone you are in, the **creature type** of your target, and an atlas of zones, dungeons, raids, bosses and situational items (items that work in a biome or against an enemy type).
+Addon for **WoW Forever**: the **biomes** of the zone you are in and an atlas of zones, dungeons, raids, bosses and situational items (items that work in a biome or against an enemy type).
 
-- **Info box**: biomes of the current zone or wing, and your target's type.
+- **Info box**: biomes of the current zone or wing.
 - **Atlas** (`/satlas`): zones by biome, dungeon and raid bosses by wing (type, family, biomes; 3D models and abilities for the Forever raids), every situational item with where it comes from.
 - **Item reminder (experimental)**: out of combat, when you target a raid boss and an item in your bags works better against it, a popup offers to equip or use it, then to put your usual item back.
 - English and French, following the client.

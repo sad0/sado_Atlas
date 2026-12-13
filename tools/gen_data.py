@@ -164,8 +164,12 @@ def main(out_path):
             fam = raids_spec.FAMILIES.get(b["name"])
             if fam:
                 fam_used.add(b["name"])
-            w("            { name = %s, npc = %s, role = %s, wing = %s,%s types = %s, src = %s, encounter = %s%s }," % (
-                lua_str(b["name"]), b["npc"] or "nil", lua_str(b["role"]) if b.get("role") else "nil",
+            # every unit of a multi-unit encounter is the boss for the reminder (Battalion, Council, Ravus and Darlissa)
+            others = [u[1] for u in raids_abilities.UNITS.get(b["name"], [])
+                      if u[2] == "boss" and u[1] and u[1] != b["npc"]]
+            npcs = (" npcs = { " + ", ".join(str(n) for n in others) + " },") if others else ""
+            w("            { name = %s, npc = %s,%s role = %s, wing = %s,%s types = %s, src = %s, encounter = %s%s }," % (
+                lua_str(b["name"]), b["npc"] or "nil", npcs, lua_str(b["role"]) if b.get("role") else "nil",
                 lua_str(b["wing"]) if b.get("wing") else "nil", (" wingGuess = true," + (" wingHypo = true," if b.get("wingHypo") else "")) if b.get("wingGuess") else "",
                 ("{ " + ", ".join(str(t) for t in b["types"]) + " }") if b.get("types") else "nil",
                 lua_str(b["src"]) if b.get("src") else "nil", b.get("encounter") or "nil",

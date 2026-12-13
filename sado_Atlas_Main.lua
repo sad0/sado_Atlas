@@ -185,27 +185,12 @@ function NS.BiomeIconList(biomes, sep)
 end
 
 -- The info box ---------------------------------------------------------------------------------------------
-local function TargetLine()
-    local info = Core.UnitInfo("target")
-    if info.none then return "|cff808080" .. L.BOX_NO_TARGET .. "|r" end
-    if info.player then return L.BOX_TARGET .. ": " .. L.BOX_PLAYER end
-    if info.hidden then
-        local c = info.classif and L.CLASSIF[info.classif]
-        return L.BOX_TARGET .. ": |cff808080" .. L.BOX_TYPE_HIDDEN .. "|r" .. (c and (" (" .. c .. ")") or "")
-    end
-    local s = L.BOX_TARGET .. ": " .. NS.IconTag(NS.TypeIcon(info.typeId), 14) .. " |cffffd100"
-        .. NS.TypeText(info.typeId, info.typeName) .. "|r"
-    local fams = Core.UnitFamilies("target")
-    if #fams > 0 then s = s .. " |cffffffff" .. NS.FamilyList(fams) .. "|r" end
-    local c = info.classif and L.CLASSIF[info.classif]
-    if c then s = s .. " (" .. c .. ")" end
-    return s
-end
+-- No target line: the author 2026-12-13, the type shown there was not reliable (secret in combat, cached
+-- out of combat). The type is still used by the reminder.
 
 -- the target's model finished loading: its race may be known now
 function NS.OnTargetModel(unit)
     if unit ~= "target" then return end
-    NS.RefreshBox()
     NS.RemindTarget()
 end
 
@@ -223,14 +208,13 @@ function NS.RefreshBox()
     -- one biome per line (the author 2026-12-11)
     local n = math.max(1, #(here.biomes or {}))
     box.line2:SetText(NS.BiomeIconList(here.biomes, "\n"))
-    box.line3:SetText(TargetLine())
-    local w = math.max(box.line1:GetStringWidth() or 0, box.line3:GetStringWidth() or 0)
+    local w = box.line1:GetStringWidth() or 0
     for _, b in ipairs(here.biomes or {}) do
         box.measure:SetText(NS.BiomeIconList({ b }))
         w = math.max(w, box.measure:GetStringWidth() or 0)
     end
     box:SetWidth(math.max(140, w + 22))
-    box:SetHeight(48 + n * 16)
+    box:SetHeight(32 + n * 16)
 end
 
 function NS.RefreshAll()
@@ -276,8 +260,6 @@ local function CreateBox()
     box.line2:SetSpacing(2)
     box.measure = box:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     box.measure:Hide()
-    box.line3 = box:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    box.line3:SetPoint("TOPLEFT", box.line2, "BOTTOMLEFT", 0, -4)
     box:SetMovable(true)
     box:EnableMouse(true)
     box:RegisterForDrag("LeftButton")
@@ -394,7 +376,7 @@ ev:SetScript("OnEvent", function(_, event, ...)
         CreateBox()
         CreateMini()
         for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED", "ZONE_CHANGED_INDOORS",
-                              "ZONE_CHANGED_NEW_AREA", "PLAYER_TARGET_CHANGED", "UNIT_CLASSIFICATION_CHANGED",
+                              "ZONE_CHANGED_NEW_AREA", "PLAYER_TARGET_CHANGED",
                               "ENCOUNTER_START", "ENCOUNTER_END", "INSTANCE_ENCOUNTER_ENGAGE_UNIT",
                               "GET_ITEM_INFO_RECEIVED", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED" }) do
             ev:RegisterEvent(e)
@@ -409,10 +391,9 @@ ev:SetScript("OnEvent", function(_, event, ...)
         end
     elseif event == "ZONE_CHANGED" or event == "ZONE_CHANGED_INDOORS" or event == "ZONE_CHANGED_NEW_AREA" then
         NS.UpdateHere()
-    elseif event == "PLAYER_TARGET_CHANGED" or event == "UNIT_CLASSIFICATION_CHANGED" then
-        if event == "PLAYER_TARGET_CHANGED" then Core.TargetChanged() end
-        NS.RefreshBox()
-        if event == "PLAYER_TARGET_CHANGED" then NS.RemindTarget() end
+    elseif event == "PLAYER_TARGET_CHANGED" then
+        Core.TargetChanged()
+        NS.RemindTarget()
     elseif event == "PLAYER_REGEN_DISABLED" then
         NS.ReminderUI.Hide()     -- before the lockdown: the popup has secure Use buttons
         NS.Reminder.OnCombatStart()
@@ -516,6 +497,7 @@ SlashCmdList.SADOATLAS = function(msg)
         Print(("Model file: %s -> %s; creature family: %s; families: %s"):format(tostring(fid),
             tostring(fid and D.MODEL_FAMILY and D.MODEL_LABELS[D.MODEL_FAMILY[fid] or 0] or "unknown"),
             tostring(NS.Env.UnitCreatureFamily("target")), table.concat(Core.UnitFamilies("target"), ", ")))
+        Print("Reminder: " .. NS.Reminder.Explain("target"))
     elseif msg == "reminder" then
         local r = NS.CharDB.reminder
         r.enabled = not r.enabled

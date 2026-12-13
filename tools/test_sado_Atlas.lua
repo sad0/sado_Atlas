@@ -335,19 +335,18 @@ ok(box.line2:GetText():find("|T" .. NS.BiomeIcon("snowy"), 1, true), "box shows 
 eq(table.concat(Core.Biomes(nil, 16805), ","), "swamp,haunted,underground", "subzone biomes without a zone")
 ok(box.line2:GetText():find(L.BIOMES.forest, 1, true), "box shows zone Forest")
 ok(box.line2:GetText():find("\n", 1, true), "box: one biome per line")
-ok(box.line3:GetText():find(L.BOX_NO_TARGET, 1, true), "box no target")
+ok(box.line3 == nil, "box: no target line (the author 2026-12-13)")
 W.units.target = { typeName = "Undead", typeId = 6, classif = "worldboss" }
 fire("PLAYER_TARGET_CHANGED")
 do -- box: a target picked in combat says the type is hidden by the game
     local keep = W.units.target
     W.units.target = { typeName = "SECRET", typeId = "SECRET_ID", classif = "elite" }
     fire("PLAYER_TARGET_CHANGED")
-    ok(box.line3:GetText():find(L.BOX_TYPE_HIDDEN, 1, true), "box: type hidden in combat")
+    ok(not box.line2:GetText():find("SECRET", 1, true), "box: nothing about the target in combat")
     W.units.target = keep
     fire("PLAYER_TARGET_CHANGED")
 end
-ok(box.line3:GetText():find("Undead") and box.line3:GetText():find("Boss"), "box target type + boss")
-ok(box.line3:GetText():find("Spell_Shadow_DarkSummoning", 1, true), "box target type icon (Track Undead)")
+ok(not box.line1:GetText():find("Undead") and not box.line2:GetText():find("Undead"), "box: target type not shown")
 W.units.target = nil
 W.zone, W.sub, W.map = "Nowhere", "", 0
 fire("ZONE_CHANGED_NEW_AREA")
@@ -831,6 +830,9 @@ mini:GetScript("OnUpdate")(mini)
 ok(NS.DB.minimap.angle ~= 200, "drag moves the minimap button")
 mini:GetScript("OnDragStop")(mini)
 local slash = SlashCmdList.SADOATLAS
+do -- /satlas target runs without error and says what the reminder thinks
+    local okc, err = pcall(slash, "target"); ok(okc, "slash target: " .. tostring(err))
+end
 slash("lock"); ok(NS.DB.box.locked, "lock")
 slash("lock"); ok(not NS.DB.box.locked, "unlock")
 slash("minimap"); ok(not mini:IsShown(), "minimap hidden")
@@ -1108,6 +1110,24 @@ do
     W.combat = true
     local cx, why = R.CheckTarget("target"); ok(cx == nil and why == "combat", "never in combat")
     W.combat = false
+    do -- every unit of a multi-unit raid boss is the boss; a known boss counts while still friendly
+        local keep = W.units.target
+        W.units.target = { typeName = "Humanoid", typeId = 7, name = "Lady Starsong", guid = "Creature-0-1-2981-1-250083-0001", level = -1 }
+        local x = R.TargetContext("target")
+        ok(x and x.boss and x.boss.name == "Council of Thorns" and x.scope == "raidBoss", "Council member -> Council of Thorns")
+        W.units.target = { typeName = "Giant", typeId = 5, name = "Basaltus", guid = "Creature-0-1-2981-1-250080-0001", level = -1, friendly = true }
+        x = R.TargetContext("target")
+        ok(x and x.boss and x.boss.name == "Time-Lost Battalion", "friendly Basaltus -> Time-Lost Battalion")
+        W.units.target = { typeName = "SECRET", typeId = "SECRET_ID", name = "Basaltus", guid = "Creature-0-1-2981-1-250080-0001", level = -1 }
+        x = R.TargetContext("target")
+        ok(x and #x.types > 0, "raid boss types come from the data, even when the game hides the type")
+        local ex = R.Explain("target")
+        ok(ex:find("boss Time-Lost Battalion", 1, true) and ex:find("raidBoss", 1, true), "explain: " .. ex)
+        ok(not R.state.shown["hyjal-summit:Time-Lost Battalion"], "explain shows and remembers nothing")
+        W.units.target = { typeName = "Undead", typeId = 6, name = "Ghoul", guid = "Creature-0-1-2981-1-1-0001", level = 60, friendly = true }
+        eq(R.TargetContext("target"), nil, "friendly unknown unit: nothing")
+        W.units.target = keep
+    end
     -- trash in a raid: nothing; dungeon boss off by default, on with the option
     W.units.target = { typeName = "Undead", typeId = 6, name = "Ghoul", guid = "Creature-0-1-2981-1-1-0001", level = 60 }
     cx, why = R.CheckTarget("target"); eq(why, "scope", "raid trash: off by default")
@@ -1258,8 +1278,6 @@ do
     W.units.target = { typeName = "Humanoid", typeId = 7, name = "Witherbark Troll", guid = "Creature-0-1-0-1-2552-0001", level = 40 }
     W.modelFile = 122560
     eq(table.concat(Core.UnitFamilies("target"), ","), "Trolls", "target family read from its model")
-    NS.RefreshBox()
-    ok(NS.box:IsShown() == false or NS.box.line3:GetText():find("Trolls", 1, true), "box shows the race")
     do
         local pm, n = NS.probeModel, 0
         local orig = NS.OnTargetModel
