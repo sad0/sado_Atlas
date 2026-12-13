@@ -103,7 +103,7 @@ end
 
 -- npc id from a creature GUID ("Creature-0-server-map-instance-npc-spawn"; Vehicle too).
 function Core.NpcFromGUID(guid)
-    if type(guid) ~= "string" then return nil end
+    if type(guid) ~= "string" or NS.Env.IsSecret(guid) then return nil end
     local kind, _, _, _, _, npc = strsplit("-", guid)
     if kind == "Creature" or kind == "Vehicle" then return tonumber(npc) end
     return nil

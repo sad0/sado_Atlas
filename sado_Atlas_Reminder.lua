@@ -228,7 +228,11 @@ function R.Explain(unit)
     if not S.enabled then return "off (/satlas reminder)" end
     if E.InCombat() then return "in combat: never" end
     local ctx, why = R.TargetContext(unit or "target")
+    -- the game may hide who the target is (GUID secret, seen in Dire Maul 2026-12-13): then no boss can be matched
+    local hidden = E.UnitExists(unit or "target") and not E.UnitGUID(unit or "target")
+    if hidden then why = (why and why .. ", " or "") .. "GUID hidden by the game" end
     if not ctx then return "no (" .. tostring(why or "not a target for it") .. ")" end
+    if hidden and not ctx.boss then return "GUID hidden by the game: boss not recognized (" .. ctx.scope .. ")" end
     local t = {}
     for i, v in ipairs(ctx.types) do t[i] = tostring(v) end
     local out = ("%s, %s, types {%s}, families {%s}"):format(ctx.boss and ("boss " .. ctx.boss.name) or ctx.name, ctx.scope,

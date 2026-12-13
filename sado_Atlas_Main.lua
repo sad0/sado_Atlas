@@ -6,6 +6,8 @@ local D = NS.Data
 
 -- Client access (the only place that touches the WoW API for Core) -----------------------------------------
 local issecret = _G.issecretvalue
+-- a secret value (WoW Forever hides unit identity from addons in some cases) becomes nil: no string op, no test on it
+local function pub(v) if issecret and v ~= nil and issecret(v) then return nil end return v end
 NS.Env = {
     GetZoneText = function() return GetRealZoneText and GetRealZoneText() or GetZoneText() end,
     GetSubZoneText = function() return GetSubZoneText() end,
@@ -13,7 +15,7 @@ NS.Env = {
     GetAreaName = function(id)
         if C_Map and C_Map.GetAreaInfo then return C_Map.GetAreaInfo(id) end
     end,
-    UnitExists = function(u) return UnitExists(u) end,
+    UnitExists = function(u) return pub(UnitExists(u)) end,
     -- the file of the unit's 3D model, read from a hidden PlayerModel (race / family lookup, D.MODEL_FAMILY);
     -- nil while the model loads (OnModelLoaded then calls NS.OnTargetModel)
     UnitModelFile = function(u)
@@ -45,10 +47,11 @@ NS.Env = {
         return pm.fid
     end,
     UnitCreatureFamily = function(u) return UnitCreatureFamily and UnitCreatureFamily(u) end,
-    UnitIsPlayer = function(u) return UnitIsPlayer(u) end,
+    UnitIsPlayer = function(u) return pub(UnitIsPlayer(u)) end,
     UnitCreatureType = function(u) return UnitCreatureType(u) end,
     UnitClassification = function(u) return UnitClassification(u) end,
-    UnitGUID = function(u) return UnitGUID(u) end,
+    -- seen secret on Forever in Dire Maul (the author's /satlas target, 2026-12-13): nil then
+    UnitGUID = function(u) return pub(UnitGUID(u)) end,
     UnitName = function(u) return (UnitName(u)) end,
     IsSecret = function(v) return issecret and v ~= nil and issecret(v) or false end,
     time = function() return time() end,
@@ -92,9 +95,9 @@ NS.Env = {
     InCombat = function()
         return (InCombatLockdown and InCombatLockdown()) or (UnitAffectingCombat and UnitAffectingCombat("player")) or false
     end,
-    UnitCanAttack = function(u) return UnitCanAttack("player", u) end,
-    UnitIsDead = function(u) return UnitIsDead(u) end,
-    UnitLevel = function(u) return UnitLevel(u) end,
+    UnitCanAttack = function(u) return pub(UnitCanAttack("player", u)) end,
+    UnitIsDead = function(u) return pub(UnitIsDead(u)) end,
+    UnitLevel = function(u) return pub(UnitLevel(u)) end,
     GetItemCount = function(id)
         if C_Item and C_Item.GetItemCount then return C_Item.GetItemCount(id) end
         return GetItemCount(id)

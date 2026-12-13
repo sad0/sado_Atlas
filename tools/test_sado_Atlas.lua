@@ -128,6 +128,7 @@ function issecretvalue(v) return W.secret[v] == true end
 function GetCursorPosition() return 150, 100 end
 function time() return W.time end
 function strsplit(sep, s)
+    if W.secret[s] then error("attempt to perform string conversion on a secret string value") end  -- like the game
     local out = {}
     for piece in (s .. sep):gmatch("(.-)" .. sep:gsub("%-", "%%-")) do out[#out + 1] = piece end
     return unpack(out)
@@ -1121,6 +1122,18 @@ do
         W.units.target = { typeName = "SECRET", typeId = "SECRET_ID", name = "Basaltus", guid = "Creature-0-1-2981-1-250080-0001", level = -1 }
         x = R.TargetContext("target")
         ok(x and #x.types > 0, "raid boss types come from the data, even when the game hides the type")
+        do -- GUID, name and level secret (seen in Dire Maul, 2026-12-13): no error, the boss is just not recognized
+            local g = "Creature-0-1-2981-1-250080-0002"
+            W.secret[g], W.secret["Basaltus?"], W.secret[-2] = true, true, true
+            local keep2 = W.units.target
+            W.units.target = { typeName = "SECRET", typeId = "SECRET_ID", name = "Basaltus?", guid = g, level = -2, classif = "elite" }
+            local okc, res = pcall(R.TargetContext, "target"); ok(okc, "secret GUID: no error " .. tostring(res))
+            eq(Core.NpcFromGUID(g), nil, "secret GUID -> no npc id")
+            local oke, ex2 = pcall(R.Explain, "target")
+            ok(oke and tostring(ex2):find("GUID hidden", 1, true), "explain says the GUID is hidden: " .. tostring(ex2))
+            local okt = pcall(SlashCmdList.SADOATLAS, "target"); ok(okt, "slash target with a secret GUID")
+            W.units.target = keep2
+        end
         local ex = R.Explain("target")
         ok(ex:find("boss Time-Lost Battalion", 1, true) and ex:find("raidBoss", 1, true), "explain: " .. ex)
         ok(not R.state.shown["hyjal-summit:Time-Lost Battalion"], "explain shows and remembers nothing")
