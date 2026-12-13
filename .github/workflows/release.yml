@@ -1,0 +1,48 @@
+# Builds and publishes a release, either when a version tag (v1.2.3) is pushed, or by hand:
+# Actions tab -> Release -> Run workflow (the version is read from sado_Atlas.toc and the tag
+# is created). The tests must pass first; the zip holds the sado_Atlas/ folder for AddOns/.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+
+      - name: Tests
+        run: lua5.1 tools/test_sado_Atlas.lua .
+
+      - name: Version from the .toc
+        run: |
+          TOC=$(grep -m1 '^## Version:' sado_Atlas.toc | sed 's/## Version: *//' | tr -d '\r')
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "v$TOC" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME != toc v$TOC"; exit 1
+          fi
+          echo "VERSION=$TOC" >> "$GITHUB_ENV"
+
+      - name: Build the zip
+        run: |
+          mkdir -p dist/sado_Atlas
+          cp -r sado_Atlas*.lua sado_Atlas*.toc media README.md dist/sado_Atlas/
+          cd dist && zip -r "sado_Atlas-$VERSION.zip" sado_Atlas
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" "dist/sado_Atlas-$VERSION.zip" \
+            --target "$GITHUB_SHA" \
+            --title "sado_Atlas $VERSION" \
+            --notes "Download **sado_Atlas-$VERSION.zip** below and unzip it into \`World of Warcraft/_forever_/Interface/AddOns/\`. See the README (EN/FR)."

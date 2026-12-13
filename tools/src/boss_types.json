@@ -1,0 +1,1917 @@
+{
+"10080": {
+"classification": 2,
+"name": "Sandarr Dunereaver",
+"type": 7
+},
+"10081": {
+"classification": 2,
+"name": "Dustwraith",
+"type": 7
+},
+"10082": {
+"classification": 2,
+"name": "Zerillis",
+"type": 7
+},
+"10162": {
+"classification": 3,
+"name": "Lord Victor Nefarius",
+"type": 2
+},
+"10184": {
+"classification": 3,
+"name": "Onyxia",
+"type": 2
+},
+"10220": {
+"classification": 1,
+"name": "Halycon",
+"type": 1
+},
+"10263": {
+"classification": 2,
+"name": "Burning Felguard",
+"type": 3
+},
+"10264": {
+"classification": 1,
+"name": "Solakar Flamewreath",
+"type": 2
+},
+"10268": {
+"classification": 1,
+"name": "Gizrul the Slavener",
+"type": 1
+},
+"10318": {
+"classification": 1,
+"name": "Blackhand Assassin",
+"type": 7
+},
+"10339": {
+"classification": 1,
+"name": "Gyth",
+"type": 2
+},
+"10363": {
+"classification": 3,
+"name": "General Drakkisath",
+"type": 2
+},
+"10376": {
+"classification": 2,
+"name": "Crystal Fang",
+"type": 1
+},
+"10393": {
+"classification": 2,
+"name": "Skul",
+"type": 6
+},
+"10429": {
+"classification": 3,
+"name": "Warchief Rend Blackhand",
+"type": 7
+},
+"10430": {
+"classification": 3,
+"name": "The Beast",
+"type": 1
+},
+"10432": {
+"classification": 1,
+"name": "Vectus",
+"type": 6
+},
+"10433": {
+"classification": 1,
+"name": "Marduk Blackpool",
+"type": 6
+},
+"10435": {
+"classification": 1,
+"name": "Magistrate Barthilas",
+"type": 6
+},
+"10436": {
+"classification": 1,
+"name": "Baroness Anastari",
+"type": 6
+},
+"10437": {
+"classification": 1,
+"name": "Nerub'enkan",
+"type": 6
+},
+"10438": {
+"classification": 1,
+"name": "Maleki the Pallid",
+"type": 7
+},
+"10439": {
+"classification": 1,
+"name": "Ramstein the Gorger",
+"type": 6
+},
+"10440": {
+"classification": 1,
+"name": "Baron Rivendare",
+"type": 6
+},
+"10499": {
+"classification": 1,
+"name": "Spectral Researcher",
+"type": 6
+},
+"10502": {
+"classification": 1,
+"name": "Lady Illucia Barov",
+"type": 6
+},
+"10503": {
+"classification": 1,
+"name": "Jandice Barov",
+"type": 6
+},
+"10504": {
+"classification": 1,
+"name": "Lord Alexei Barov",
+"type": 6
+},
+"10505": {
+"classification": 1,
+"name": "Instructor Malicia",
+"type": 7
+},
+"10506": {
+"classification": 1,
+"name": "Kirtonos the Herald",
+"type": 6
+},
+"10507": {
+"classification": 1,
+"name": "The Ravenian",
+"type": 6
+},
+"10508": {
+"classification": 1,
+"name": "Ras Frostwhisper",
+"type": 6
+},
+"10509": {
+"classification": 2,
+"name": "Jed Runewatcher",
+"type": 7
+},
+"10516": {
+"classification": 1,
+"name": "The Unforgiven",
+"type": 6
+},
+"10558": {
+"classification": 2,
+"name": "Hearthsinger Forresten",
+"type": 6
+},
+"10584": {
+"classification": 2,
+"name": "Urok Doomhowl",
+"type": 7
+},
+"10596": {
+"classification": 1,
+"name": "Mother Smolderweb",
+"type": 1
+},
+"10808": {
+"classification": 2,
+"name": "Timmy the Cruel",
+"type": 6
+},
+"10809": {
+"classification": 2,
+"name": "Stonespine",
+"type": 6
+},
+"10811": {
+"classification": 1,
+"name": "Archivist Galford",
+"type": 7
+},
+"10813": {
+"classification": 1,
+"name": "Balnazzar",
+"type": 3
+},
+"10899": {
+"classification": 1,
+"name": "Goraluk Anvilcrack",
+"type": 7
+},
+"10901": {
+"classification": 1,
+"name": "Lorekeeper Polkelt",
+"type": 6
+},
+"10997": {
+"classification": 1,
+"name": "Cannon Master Willey",
+"type": 7
+},
+"11032": {
+"classification": 1,
+"name": "Malor the Zealous",
+"type": 7
+},
+"11058": {
+"classification": 1,
+"name": "Ezra Grimm",
+"type": 6
+},
+"11082": {
+"classification": 1,
+"name": "Stratholme Courier",
+"type": 6
+},
+"11120": {
+"classification": 1,
+"name": "Risen Hammersmith",
+"type": 7
+},
+"11121": {
+"classification": 1,
+"name": "Black Guard Swordsmith",
+"type": 6
+},
+"11143": {
+"classification": 1,
+"name": "Postmaster Malown",
+"type": 6
+},
+"11261": {
+"classification": 1,
+"name": "Doctor Theolen Krastinov",
+"type": 7
+},
+"11380": {
+"classification": 3,
+"name": "Jin'do the Hexxer",
+"type": 7
+},
+"11382": {
+"classification": 3,
+"name": "Bloodlord Mandokir",
+"type": 7
+},
+"11467": {
+"classification": 1,
+"name": "Tsu'zee",
+"type": 6
+},
+"11486": {
+"classification": 1,
+"name": "Prince Tortheldrin",
+"type": 7
+},
+"11487": {
+"classification": 1,
+"name": "Magister Kalendris",
+"type": 6
+},
+"11488": {
+"classification": 1,
+"name": "Illyanna Ravenoak",
+"type": 6
+},
+"11489": {
+"classification": 1,
+"name": "Tendris Warpwood",
+"type": 4
+},
+"11490": {
+"classification": 1,
+"name": "Zevrim Thornhoof",
+"type": 3
+},
+"11492": {
+"classification": 1,
+"name": "Alzzin the Wildshaper",
+"type": 3
+},
+"11496": {
+"classification": 1,
+"name": "Immol'thar",
+"type": 3
+},
+"11501": {
+"classification": 1,
+"name": "King Gordok",
+"type": 7
+},
+"11502": {
+"classification": 3,
+"name": "Ragnaros",
+"type": 4
+},
+"11517": {
+"classification": 1,
+"name": "Oggleflint",
+"type": 7
+},
+"11518": {
+"classification": 1,
+"name": "Jergosh the Invoker",
+"type": 7
+},
+"11519": {
+"classification": 1,
+"name": "Bazzalan",
+"type": 3
+},
+"11520": {
+"classification": 1,
+"name": "Taragaman the Hungerer",
+"type": 7
+},
+"11583": {
+"classification": 3,
+"name": "Nefarian",
+"type": 2
+},
+"11622": {
+"classification": 1,
+"name": "Rattlegore",
+"type": 6
+},
+"11981": {
+"classification": 3,
+"name": "Flamegor",
+"type": 2
+},
+"11982": {
+"classification": 3,
+"name": "Magmadar",
+"type": 1
+},
+"11983": {
+"classification": 3,
+"name": "Firemaw",
+"type": 2
+},
+"11988": {
+"classification": 3,
+"name": "Golemagg the Incinerator",
+"type": 5
+},
+"12017": {
+"classification": 3,
+"name": "Broodlord Lashlayer",
+"type": 2
+},
+"12018": {
+"classification": 3,
+"name": "Majordomo Executus",
+"type": 7
+},
+"12056": {
+"classification": 3,
+"name": "Baron Geddon",
+"type": 4
+},
+"12057": {
+"classification": 3,
+"name": "Garr",
+"type": 4
+},
+"12098": {
+"classification": 3,
+"name": "Sulfuron Harbinger",
+"type": 7
+},
+"12118": {
+"classification": 3,
+"name": "Lucifron",
+"type": 7
+},
+"12201": {
+"classification": 1,
+"name": "Princess Theradras",
+"type": 4
+},
+"12203": {
+"classification": 1,
+"name": "Landslide",
+"type": 5
+},
+"12225": {
+"classification": 1,
+"name": "Celebras the Cursed",
+"type": 7
+},
+"12236": {
+"classification": 1,
+"name": "Lord Vyletongue",
+"type": 3
+},
+"12237": {
+"classification": 2,
+"name": "Meshlok the Harvester",
+"type": 4
+},
+"12258": {
+"classification": 1,
+"name": "Razorlash",
+"type": 10
+},
+"12259": {
+"classification": 3,
+"name": "Gehennas",
+"type": 7
+},
+"12264": {
+"classification": 3,
+"name": "Shazzrah",
+"type": 7
+},
+"12435": {
+"classification": 3,
+"name": "Razorgore the Untamed",
+"type": 2
+},
+"12460": {
+"classification": 1,
+"name": "Death Talon Wyrmguard",
+"type": 2
+},
+"12876": {
+"classification": 1,
+"name": "Baron Aquanis",
+"type": 4
+},
+"12902": {
+"classification": 1,
+"name": "Lorgus Jett",
+"type": 7
+},
+"13020": {
+"classification": 3,
+"name": "Vaelastrasz the Corrupt",
+"type": 2
+},
+"13280": {
+"classification": 1,
+"name": "Hydrospawn",
+"type": 4
+},
+"13282": {
+"classification": 1,
+"name": "Noxxion",
+"type": 4
+},
+"13596": {
+"classification": 1,
+"name": "Rotgrip",
+"type": 1
+},
+"13601": {
+"classification": 1,
+"name": "Tinkerer Gizlock",
+"type": 7
+},
+"13738": {
+"classification": 1,
+"name": "Veng",
+"type": 6
+},
+"13739": {
+"classification": 1,
+"name": "Maraudos",
+"type": 6
+},
+"13996": {
+"classification": 1,
+"name": "Blackwing Technician",
+"type": 7
+},
+"14020": {
+"classification": 3,
+"name": "Chromaggus",
+"type": 2
+},
+"14321": {
+"classification": 1,
+"name": "Guard Fengus",
+"type": 7
+},
+"14322": {
+"classification": 1,
+"name": "Stomper Kreeg",
+"type": 7
+},
+"14323": {
+"classification": 1,
+"name": "Guard Slip'kik",
+"type": 7
+},
+"14324": {
+"classification": 1,
+"name": "Cho'Rush the Observer",
+"type": 7
+},
+"14325": {
+"classification": 1,
+"name": "Captain Kromcrush",
+"type": 7
+},
+"14326": {
+"classification": 1,
+"name": "Guard Mol'dar",
+"type": 7
+},
+"14327": {
+"classification": 1,
+"name": "Lethtendris",
+"type": 7
+},
+"14349": {
+"classification": 1,
+"name": "Pimgib",
+"type": 7
+},
+"14354": {
+"classification": 1,
+"name": "Pusillin",
+"type": 3
+},
+"14506": {
+"classification": 1,
+"name": "Lord Hel'nurath",
+"type": 3
+},
+"14507": {
+"classification": 3,
+"name": "High Priest Venoxis",
+"type": 7
+},
+"14509": {
+"classification": 3,
+"name": "High Priest Thekal",
+"type": 7
+},
+"14510": {
+"classification": 3,
+"name": "High Priestess Mar'li",
+"type": 7
+},
+"14515": {
+"classification": 3,
+"name": "High Priestess Arlokk",
+"type": 7
+},
+"14516": {
+"classification": 1,
+"name": "Death Knight Darkreaver",
+"type": 6
+},
+"14517": {
+"classification": 3,
+"name": "High Priestess Jeklik",
+"type": 7
+},
+"14601": {
+"classification": 3,
+"name": "Ebonroc",
+"type": 2
+},
+"14682": {
+"classification": 1,
+"name": "Sever",
+"type": 6
+},
+"14684": {
+"classification": 1,
+"name": "Balzaphon",
+"type": 6
+},
+"14693": {
+"classification": 1,
+"name": "Scorn",
+"type": 6
+},
+"14834": {
+"classification": 3,
+"name": "Hakkar",
+"type": 10
+},
+"15082": {
+"classification": 3,
+"name": "Gri'lek",
+"type": 6
+},
+"15083": {
+"classification": 3,
+"name": "Hazza'rah",
+"type": 6
+},
+"15084": {
+"classification": 3,
+"name": "Renataki",
+"type": 6
+},
+"15085": {
+"classification": 3,
+"name": "Wushoolay",
+"type": 6
+},
+"15114": {
+"classification": 3,
+"name": "Gahz'ranka",
+"type": 10
+},
+"15263": {
+"classification": 3,
+"name": "The Prophet Skeram",
+"type": 10
+},
+"15275": {
+"classification": 3,
+"name": "Emperor Vek'nilash",
+"type": 10
+},
+"15276": {
+"classification": 3,
+"name": "Emperor Vek'lor",
+"type": 10
+},
+"15299": {
+"classification": 3,
+"name": "Viscidus",
+"type": 10
+},
+"15339": {
+"classification": 3,
+"name": "Ossirian the Unscarred",
+"type": 10
+},
+"15340": {
+"classification": 3,
+"name": "Moam",
+"type": 10
+},
+"15341": {
+"classification": 3,
+"name": "General Rajaxx",
+"type": 10
+},
+"15348": {
+"classification": 3,
+"name": "Kurinnaxx",
+"type": 10
+},
+"15369": {
+"classification": 3,
+"name": "Ayamiss the Hunter",
+"type": 10
+},
+"15370": {
+"classification": 3,
+"name": "Buru the Gorger",
+"type": 10
+},
+"15378": {
+"classification": 3,
+"name": "Merithra of the Dream",
+"type": 2
+},
+"15379": {
+"classification": 3,
+"name": "Caelestrasz",
+"type": 2
+},
+"15380": {
+"classification": 3,
+"name": "Arygos",
+"type": 2
+},
+"15509": {
+"classification": 3,
+"name": "Princess Huhuran",
+"type": 10
+},
+"15510": {
+"classification": 3,
+"name": "Fankriss the Unyielding",
+"type": 10
+},
+"15511": {
+"classification": 3,
+"name": "Lord Kri",
+"type": 10
+},
+"15516": {
+"classification": 3,
+"name": "Battleguard Sartura",
+"type": 10
+},
+"15517": {
+"classification": 3,
+"name": "Ouro",
+"type": 1
+},
+"15543": {
+"classification": 3,
+"name": "Princess Yauj",
+"type": 10
+},
+"15544": {
+"classification": 3,
+"name": "Vem",
+"type": 10
+},
+"15589": {
+"classification": 3,
+"name": "Eye of C'Thun",
+"type": 15
+},
+"15727": {
+"classification": 3,
+"name": "C'Thun",
+"type": 10
+},
+"15928": {
+"classification": 3,
+"name": "Thaddius",
+"type": 6
+},
+"15929": {
+"classification": 3,
+"name": "Stalagg",
+"type": 6
+},
+"15930": {
+"classification": 3,
+"name": "Feugen",
+"type": 6
+},
+"15931": {
+"classification": 3,
+"name": "Grobbulus",
+"type": 6
+},
+"15932": {
+"classification": 3,
+"name": "Gluth",
+"type": 6
+},
+"15936": {
+"classification": 3,
+"name": "Heigan the Unclean",
+"type": 6
+},
+"15952": {
+"classification": 3,
+"name": "Maexxna",
+"type": 1
+},
+"15953": {
+"classification": 3,
+"name": "Grand Widow Faerlina",
+"type": 7
+},
+"15954": {
+"classification": 3,
+"name": "Noth the Plaguebringer",
+"type": 6
+},
+"15956": {
+"classification": 3,
+"name": "Anub'Rekhan",
+"type": 6
+},
+"15963": {
+"classification": 3,
+"name": "The Master's Eye",
+"type": 10
+},
+"15989": {
+"classification": 3,
+"name": "Sapphiron",
+"type": 6
+},
+"15990": {
+"classification": 3,
+"name": "Kel'Thuzad",
+"type": 6
+},
+"16011": {
+"classification": 3,
+"name": "Loatheb",
+"type": 6
+},
+"16028": {
+"classification": 3,
+"name": "Patchwerk",
+"type": 6
+},
+"16042": {
+"classification": 3,
+"name": "Lord Valthalak",
+"type": 2
+},
+"16059": {
+"classification": 1,
+"name": "Theldren",
+"type": 7
+},
+"16060": {
+"classification": 3,
+"name": "Gothik the Harvester",
+"type": 6
+},
+"16061": {
+"classification": 3,
+"name": "Instructor Razuvious",
+"type": 6
+},
+"16062": {
+"classification": 3,
+"name": "Highlord Mograine",
+"type": 6
+},
+"16063": {
+"classification": 3,
+"name": "Sir Zeliek",
+"type": 6
+},
+"16064": {
+"classification": 3,
+"name": "Thane Korth'azz",
+"type": 6
+},
+"16065": {
+"classification": 3,
+"name": "Lady Blaumeux",
+"type": 6
+},
+"16080": {
+"classification": 1,
+"name": "Mor Grayhoof",
+"type": 7
+},
+"16097": {
+"classification": 1,
+"name": "Isalien",
+"type": 7
+},
+"16118": {
+"classification": 1,
+"name": "Kormok",
+"type": 7
+},
+"1663": {
+"classification": 1,
+"name": "Dextren Ward",
+"type": 7
+},
+"1666": {
+"classification": 1,
+"name": "Kam Deepfury",
+"type": 7
+},
+"1696": {
+"classification": 1,
+"name": "Targorr the Dread",
+"type": 7
+},
+"1716": {
+"classification": 1,
+"name": "Bazil Thredd",
+"type": 7
+},
+"1717": {
+"classification": 1,
+"name": "Hamhock",
+"type": 7
+},
+"1720": {
+"classification": 2,
+"name": "Bruegal Ironknuckle",
+"type": 7
+},
+"1725": {
+"classification": 1,
+"name": "Defias Watchman",
+"type": 7
+},
+"1763": {
+"classification": 1,
+"name": "Gilnid",
+"type": 7
+},
+"1853": {
+"classification": 1,
+"name": "Darkmaster Gandling",
+"type": 7
+},
+"211764": {
+"classification": 2,
+"name": "Gefell",
+"type": 7
+},
+"211765": {
+"classification": 2,
+"name": "Gemela",
+"type": 7
+},
+"245999": {
+"classification": 1,
+"name": "Arcane Anomaly",
+"type": 4
+},
+"246003": {
+"classification": 1,
+"name": "Fel Ancient",
+"type": 5
+},
+"246008": {
+"classification": 1,
+"name": "Mana Devourer",
+"type": 3
+},
+"246017": {
+"classification": 1,
+"name": "Unstable Sentinel",
+"type": 4
+},
+"246020": {
+"classification": 1,
+"name": "Shade of the Archmage",
+"type": 4
+},
+"246931": {
+"classification": 1,
+"name": "Mana Wraith",
+"type": 4
+},
+"247032": {
+"classification": 2,
+"name": "Lyn the Ignored",
+"type": 7
+},
+"247126": {
+"classification": 1,
+"name": "Atrexis the Grave Knight",
+"type": 7
+},
+"247195": {
+"classification": 1,
+"name": "Withermaw",
+"type": 1
+},
+"247198": {
+"classification": 1,
+"name": "Bonesnout the Unbroken",
+"type": 6
+},
+"247206": {
+"classification": 1,
+"name": "Impaan the Imprisoner",
+"type": 3
+},
+"247207": {
+"classification": 1,
+"name": "Blackmaw Behemoth",
+"type": 1
+},
+"247209": {
+"classification": 1,
+"name": "Elder Shaman Bloodmane",
+"type": 1
+},
+"247231": {
+"classification": 1,
+"name": "Unbound Spirit",
+"type": 4
+},
+"247234": {
+"classification": 1,
+"name": "Varrox Bleakhoof",
+"type": 3
+},
+"250034": {
+"classification": 2,
+"name": "Tunnelweb Matriarch",
+"type": 1
+},
+"250483": {
+"classification": 1,
+"name": "Witherfang",
+"type": 1
+},
+"250631": {
+"classification": 1,
+"name": "The Abandoned",
+"type": 6
+},
+"250657": {
+"classification": 1,
+"name": "Rath'mael",
+"type": 6
+},
+"250660": {
+"classification": 1,
+"name": "The Baron",
+"type": 6
+},
+"253201": {
+"classification": 1,
+"name": "Titanosaur",
+"type": 1
+},
+"255391": {
+"classification": 1,
+"name": "Overseer Wrex",
+"type": 7
+},
+"255699": {
+"classification": 2,
+"name": "Lordaeron Captain",
+"type": 6
+},
+"255702": {
+"classification": 1,
+"name": "Blazeroar",
+"type": 2
+},
+"255997": {
+"classification": 1,
+"name": "Tidemistress Ca'zass",
+"type": 7
+},
+"256035": {
+"classification": 1,
+"name": "Viktor the Vile",
+"type": 6
+},
+"256097": {
+"classification": 1,
+"name": "Bjork",
+"type": 6
+},
+"256236": {
+"classification": 1,
+"name": "The Questioner",
+"type": 7
+},
+"257016": {
+"classification": 1,
+"name": "Katerina the Cleaner",
+"type": 7
+},
+"258905": {
+"classification": 1,
+"name": "Zul'Alai",
+"type": 6
+},
+"258924": {
+"classification": 1,
+"name": "Var'Taka",
+"type": 7
+},
+"258964": {
+"classification": 1,
+"name": "Nar'gurk",
+"type": 7
+},
+"258966": {
+"classification": 1,
+"name": "Slavecrusher Grox",
+"type": 7
+},
+"258972": {
+"classification": 1,
+"name": "Twilight Commander Zarmok",
+"type": 7
+},
+"260042": {
+"classification": 1,
+"name": "Captain Dreadrise",
+"type": 7
+},
+"260243": {
+"classification": 1,
+"name": "Min'loth the Serpent",
+"type": 7
+},
+"260322": {
+"classification": 1,
+"name": "Saltspine",
+"type": 1
+},
+"260325": {
+"classification": 1,
+"name": "Shadetooth",
+"type": 1
+},
+"260326": {
+"classification": 1,
+"name": "Relic Guardian",
+"type": 4
+},
+"260468": {
+"classification": 2,
+"name": "\"Pyromancer\" Braxton",
+"type": 7
+},
+"260808": {
+"classification": 1,
+"name": "Highland Horror",
+"type": 4
+},
+"261306": {
+"classification": 1,
+"name": "Faldrim Anvilmar",
+"type": 6
+},
+"261311": {
+"classification": 1,
+"name": "Plunder",
+"type": 4
+},
+"261319": {
+"classification": 1,
+"name": "Durgen Dirgehammer",
+"type": 7
+},
+"261809": {
+"classification": 1,
+"name": "Nanaya",
+"type": 5
+},
+"261812": {
+"classification": 1,
+"name": "Thunderhoof",
+"type": 1
+},
+"261813": {
+"classification": 1,
+"name": "Venomridge",
+"type": 1
+},
+"261974": {
+"classification": 1,
+"name": "Cinder",
+"type": 1
+},
+"261993": {
+"classification": 2,
+"name": "King Op",
+"type": 1
+},
+"262081": {
+"classification": 1,
+"name": "Bolt",
+"type": 1
+},
+"262127": {
+"classification": 1,
+"name": "Direhorn Matriarch",
+"type": 1
+},
+"262297": {
+"classification": 1,
+"name": "Snowtalon",
+"type": 1
+},
+"263886": {
+"classification": 1,
+"name": "Primeval Elemental",
+"type": 7
+},
+"264177": {
+"classification": 2,
+"name": "Gill",
+"type": 7
+},
+"269104": {
+"classification": 2,
+"name": "Moontouched Wanderer",
+"type": 1
+},
+"272561": {
+"classification": 1,
+"name": "Vitrix",
+"type": 1
+},
+"2748": {
+"classification": 1,
+"name": "Archaedas",
+"type": 5
+},
+"3586": {
+"classification": 2,
+"name": "Miner Johnson",
+"type": 7
+},
+"3653": {
+"classification": 1,
+"name": "Kresh",
+"type": 1
+},
+"3654": {
+"classification": 1,
+"name": "Mutanus the Devourer",
+"type": 7
+},
+"3669": {
+"classification": 1,
+"name": "Lord Cobrahn",
+"type": 7
+},
+"3670": {
+"classification": 1,
+"name": "Lord Pythas",
+"type": 7
+},
+"3671": {
+"classification": 1,
+"name": "Lady Anacondra",
+"type": 7
+},
+"3673": {
+"classification": 1,
+"name": "Lord Serpentis",
+"type": 7
+},
+"3674": {
+"classification": 1,
+"name": "Skum",
+"type": 1
+},
+"3864": {
+"classification": 1,
+"name": "Fel Steed",
+"type": 1
+},
+"3872": {
+"classification": 2,
+"name": "Deathsworn Captain",
+"type": 6
+},
+"3886": {
+"classification": 1,
+"name": "Razorclaw the Butcher",
+"type": 7
+},
+"3887": {
+"classification": 1,
+"name": "Baron Silverlaine",
+"type": 6
+},
+"3914": {
+"classification": 1,
+"name": "Rethilgore",
+"type": 7
+},
+"3927": {
+"classification": 1,
+"name": "Wolf Master Nandos",
+"type": 7
+},
+"3974": {
+"classification": 1,
+"name": "Houndmaster Loksey",
+"type": 7
+},
+"3975": {
+"classification": 1,
+"name": "Herod",
+"type": 7
+},
+"3976": {
+"classification": 1,
+"name": "Scarlet Commander Mograine",
+"type": 7
+},
+"3977": {
+"classification": 1,
+"name": "High Inquisitor Whitemane",
+"type": 7
+},
+"3983": {
+"classification": 1,
+"name": "Interrogator Vishas",
+"type": 7
+},
+"4274": {
+"classification": 1,
+"name": "Fenrus the Devourer",
+"type": 1
+},
+"4275": {
+"classification": 1,
+"name": "Archmage Arugal",
+"type": 7
+},
+"4278": {
+"classification": 1,
+"name": "Commander Springvale",
+"type": 6
+},
+"4279": {
+"classification": 1,
+"name": "Odo the Blindwatcher",
+"type": 7
+},
+"4420": {
+"classification": 1,
+"name": "Overlord Ramtusk",
+"type": 7
+},
+"4421": {
+"classification": 1,
+"name": "Charlga Razorflank",
+"type": 7
+},
+"4422": {
+"classification": 1,
+"name": "Agathelos the Raging",
+"type": 1
+},
+"4424": {
+"classification": 1,
+"name": "Aggem Thorncurse",
+"type": 7
+},
+"4425": {
+"classification": 2,
+"name": "Blind Hunter",
+"type": 1
+},
+"4428": {
+"classification": 1,
+"name": "Death Speaker Jargba",
+"type": 7
+},
+"4438": {
+"classification": 1,
+"name": "Razorfen Spearhide",
+"type": 7
+},
+"4542": {
+"classification": 1,
+"name": "High Inquisitor Fairbanks",
+"type": 6
+},
+"4543": {
+"classification": 1,
+"name": "Bloodmage Thalnos",
+"type": 6
+},
+"4829": {
+"classification": 1,
+"name": "Aku'mai",
+"type": 10
+},
+"4830": {
+"classification": 1,
+"name": "Old Serra'kis",
+"type": 1
+},
+"4831": {
+"classification": 1,
+"name": "Lady Sarevess",
+"type": 7
+},
+"4832": {
+"classification": 1,
+"name": "Twilight Lord Kelris",
+"type": 7
+},
+"4842": {
+"classification": 2,
+"name": "Earthcaller Halmgar",
+"type": 7
+},
+"4854": {
+"classification": 1,
+"name": "Grimlok",
+"type": 7
+},
+"4887": {
+"classification": 1,
+"name": "Ghamoo-ra",
+"type": 1
+},
+"5708": {
+"classification": 1,
+"name": "Spawn of Hakkar",
+"type": 1
+},
+"5709": {
+"classification": 1,
+"name": "Shade of Eranikus",
+"type": 2
+},
+"5710": {
+"classification": 1,
+"name": "Jammal'an the Prophet",
+"type": 7
+},
+"5711": {
+"classification": 1,
+"name": "Ogom the Wretched",
+"type": 6
+},
+"5719": {
+"classification": 1,
+"name": "Morphaz",
+"type": 2
+},
+"5720": {
+"classification": 1,
+"name": "Weaver",
+"type": 2
+},
+"5721": {
+"classification": 1,
+"name": "Dreamscythe",
+"type": 2
+},
+"5722": {
+"classification": 1,
+"name": "Hazzas",
+"type": 2
+},
+"5775": {
+"classification": 1,
+"name": "Verdan the Everliving",
+"type": 4
+},
+"5912": {
+"classification": 2,
+"name": "Deviate Faerie Dragon",
+"type": 2
+},
+"6168": {
+"classification": 1,
+"name": "Roogug",
+"type": 7
+},
+"6228": {
+"classification": 2,
+"name": "Dark Iron Ambassador",
+"type": 7
+},
+"6229": {
+"classification": 1,
+"name": "Crowd Pummeler 9-60",
+"type": 9
+},
+"6235": {
+"classification": 1,
+"name": "Electrocutioner 6000",
+"type": 9
+},
+"6243": {
+"classification": 1,
+"name": "Gelihast",
+"type": 7
+},
+"639": {
+"classification": 2,
+"name": "Edwin VanCleef",
+"type": 7
+},
+"642": {
+"classification": 1,
+"name": "Sneed's Shredder",
+"type": 9
+},
+"643": {
+"classification": 1,
+"name": "Sneed",
+"type": 7
+},
+"644": {
+"classification": 1,
+"name": "Rhahk'Zor",
+"type": 7
+},
+"645": {
+"classification": 1,
+"name": "Cookie",
+"type": 7
+},
+"646": {
+"classification": 1,
+"name": "Mr. Smite",
+"type": 7
+},
+"647": {
+"classification": 1,
+"name": "Captain Greenskin",
+"type": 7
+},
+"6487": {
+"classification": 1,
+"name": "Arcanist Doan",
+"type": 7
+},
+"6488": {
+"classification": 2,
+"name": "Fallen Champion",
+"type": 6
+},
+"6489": {
+"classification": 2,
+"name": "Ironspine",
+"type": 6
+},
+"6490": {
+"classification": 2,
+"name": "Azshir the Sleepless",
+"type": 6
+},
+"6906": {
+"classification": 1,
+"name": "Baelog",
+"type": 7
+},
+"6907": {
+"classification": 1,
+"name": "Eric \"The Swift\"",
+"type": 7
+},
+"6908": {
+"classification": 1,
+"name": "Olaf",
+"type": 7
+},
+"6910": {
+"classification": 1,
+"name": "Revelosh",
+"type": 7
+},
+"7023": {
+"classification": 1,
+"name": "Obsidian Sentinel",
+"type": 9
+},
+"7079": {
+"classification": 1,
+"name": "Viscous Fallout",
+"type": 4
+},
+"7206": {
+"classification": 1,
+"name": "Ancient Stone Keeper",
+"type": 4
+},
+"7228": {
+"classification": 1,
+"name": "Ironaya",
+"type": 5
+},
+"7267": {
+"classification": 1,
+"name": "Chief Ukorz Sandscalp",
+"type": 7
+},
+"7271": {
+"classification": 1,
+"name": "Witch Doctor Zum'rah",
+"type": 7
+},
+"7272": {
+"classification": 1,
+"name": "Theka the Martyr",
+"type": 6
+},
+"7273": {
+"classification": 1,
+"name": "Gahz'rilla",
+"type": 1
+},
+"7274": {
+"classification": 1,
+"name": "Sandfury Executioner",
+"type": 7
+},
+"7275": {
+"classification": 1,
+"name": "Shadowpriest Sezz'ziz",
+"type": 7
+},
+"7291": {
+"classification": 1,
+"name": "Galgann Firehammer",
+"type": 7
+},
+"7354": {
+"classification": 1,
+"name": "Ragglesnout",
+"type": 7
+},
+"7355": {
+"classification": 1,
+"name": "Tuten'kash",
+"type": 6
+},
+"7356": {
+"classification": 1,
+"name": "Plaguemaw the Rotting",
+"type": 7
+},
+"7357": {
+"classification": 1,
+"name": "Mordresh Fire Eye",
+"type": 6
+},
+"7358": {
+"classification": 1,
+"name": "Amnennar the Coldbringer",
+"type": 6
+},
+"7361": {
+"classification": 1,
+"name": "Grubbis",
+"type": 7
+},
+"7795": {
+"classification": 1,
+"name": "Hydromancer Velratha",
+"type": 7
+},
+"7796": {
+"classification": 1,
+"name": "Nekrum Gutchewer",
+"type": 6
+},
+"7800": {
+"classification": 1,
+"name": "Mekgineer Thermaplugg",
+"type": 9
+},
+"8127": {
+"classification": 1,
+"name": "Antu'sul",
+"type": 7
+},
+"8443": {
+"classification": 1,
+"name": "Avatar of Hakkar",
+"type": 6
+},
+"8567": {
+"classification": 1,
+"name": "Glutton",
+"type": 6
+},
+"8580": {
+"classification": 1,
+"name": "Atal'alarion",
+"type": 7
+},
+"8923": {
+"classification": 2,
+"name": "Panzor the Invincible",
+"type": 4
+},
+"8929": {
+"classification": 1,
+"name": "Princess Moira Bronzebeard",
+"type": 7
+},
+"8983": {
+"classification": 1,
+"name": "Golem Lord Argelmach",
+"type": 7
+},
+"9016": {
+"classification": 1,
+"name": "Bael'Gar",
+"type": 5
+},
+"9017": {
+"classification": 1,
+"name": "Lord Incendius",
+"type": 4
+},
+"9018": {
+"classification": 1,
+"name": "High Interrogator Gerstahn",
+"type": 7
+},
+"9019": {
+"classification": 1,
+"name": "Emperor Dagran Thaurissan",
+"type": 7
+},
+"9024": {
+"classification": 1,
+"name": "Pyromancer Loregrain",
+"type": 7
+},
+"9025": {
+"classification": 2,
+"name": "Lord Roccor",
+"type": 4
+},
+"9027": {
+"classification": 1,
+"name": "Gorosh the Dervish",
+"type": 7
+},
+"9028": {
+"classification": 1,
+"name": "Grizzle",
+"type": 7
+},
+"9029": {
+"classification": 1,
+"name": "Eviscerator",
+"type": 7
+},
+"9030": {
+"classification": 1,
+"name": "Ok'thor the Breaker",
+"type": 7
+},
+"9031": {
+"classification": 1,
+"name": "Anub'shiah",
+"type": 6
+},
+"9032": {
+"classification": 1,
+"name": "Hedrum the Creeper",
+"type": 1
+},
+"9033": {
+"classification": 1,
+"name": "General Angerforge",
+"type": 7
+},
+"9034": {
+"classification": 1,
+"name": "Hate'rel",
+"type": 6
+},
+"9041": {
+"classification": 1,
+"name": "Warder Stilgiss",
+"type": 7
+},
+"9042": {
+"classification": 1,
+"name": "Verek",
+"type": 3
+},
+"9056": {
+"classification": 1,
+"name": "Fineous Darkvire",
+"type": 7
+},
+"9156": {
+"classification": 1,
+"name": "Ambassador Flamelash",
+"type": 7
+},
+"9196": {
+"classification": 1,
+"name": "Highlord Omokk",
+"type": 7
+},
+"9198": {
+"classification": 1,
+"name": "Spirestone Mystic",
+"type": 7
+},
+"9217": {
+"classification": 2,
+"name": "Spirestone Lord Magus",
+"type": 7
+},
+"9218": {
+"classification": 2,
+"name": "Spirestone Battle Lord",
+"type": 7
+},
+"9219": {
+"classification": 2,
+"name": "Spirestone Butcher",
+"type": 7
+},
+"9236": {
+"classification": 1,
+"name": "Shadow Hunter Vosh'gajin",
+"type": 7
+},
+"9237": {
+"classification": 1,
+"name": "War Master Voone",
+"type": 7
+},
+"9260": {
+"classification": 1,
+"name": "Firebrand Legionnaire",
+"type": 7
+},
+"9264": {
+"classification": 1,
+"name": "Firebrand Pyromancer",
+"type": 7
+},
+"9319": {
+"classification": 1,
+"name": "Houndmaster Grebmar",
+"type": 7
+},
+"9437": {
+"classification": 1,
+"name": "Dark Keeper Vorfalk",
+"type": 7
+},
+"9438": {
+"classification": 1,
+"name": "Dark Keeper Bethek",
+"type": 7
+},
+"9439": {
+"classification": 1,
+"name": "Dark Keeper Uggel",
+"type": 7
+},
+"9441": {
+"classification": 1,
+"name": "Dark Keeper Zimrel",
+"type": 7
+},
+"9442": {
+"classification": 1,
+"name": "Dark Keeper Ofgut",
+"type": 7
+},
+"9443": {
+"classification": 1,
+"name": "Dark Keeper Pelver",
+"type": 7
+},
+"9476": {
+"classification": 1,
+"name": "Watchman Doomgrip",
+"type": 7
+},
+"9499": {
+"classification": 1,
+"name": "Plugger Spazzring",
+"type": 7
+},
+"9502": {
+"classification": 1,
+"name": "Phalanx",
+"type": 4
+},
+"9537": {
+"classification": 1,
+"name": "Hurley Blackbreath",
+"type": 7
+},
+"9543": {
+"classification": 1,
+"name": "Ribbly Screwspigot",
+"type": 7
+},
+"9568": {
+"classification": 1,
+"name": "Overlord Wyrmthalak",
+"type": 2
+},
+"9596": {
+"classification": 2,
+"name": "Bannok Grimaxe",
+"type": 7
+},
+"9718": {
+"classification": 2,
+"name": "Ghok Bashguud",
+"type": 7
+},
+"9736": {
+"classification": 2,
+"name": "Quartermaster Zigris",
+"type": 7
+},
+"9816": {
+"classification": 3,
+"name": "Pyroguard Emberseer",
+"type": 4
+},
+"9938": {
+"classification": 1,
+"name": "Magmus",
+"type": 5
+}
+}

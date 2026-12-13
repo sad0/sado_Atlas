@@ -1,0 +1,962 @@
+{
+"1": {
+"name": "Dun Morogh",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"3": {
+"name": "Badlands",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"4": {
+"name": "Blasted Lands",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"8": {
+"name": "Swamp of Sorrows",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"10": {
+"name": "Duskwood",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"11": {
+"name": "Wetlands",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"12": {
+"name": "Elwynn Forest",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"14": {
+"name": "Durotar",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"15": {
+"name": "Dustwallow Marsh",
+"parent": 0,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"16": {
+"name": "Azshara",
+"parent": 0,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"17": {
+"name": "The Barrens",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"25": {
+"name": "Blackrock Mountain",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"28": {
+"name": "Western Plaguelands",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"33": {
+"name": "Stranglethorn Vale",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"35": {
+"name": "Booty Bay",
+"parent": 33,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"36": {
+"name": "Alterac Mountains",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"38": {
+"name": "Loch Modan",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"40": {
+"name": "Westfall",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"41": {
+"name": "Deadwind Pass",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"44": {
+"name": "Redridge Mountains",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"45": {
+"name": "Arathi Highlands",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"46": {
+"name": "Burning Steppes",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"47": {
+"name": "The Hinterlands",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"51": {
+"name": "Searing Gorge",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"62": {
+"name": "Brackwell Pumpkin Patch",
+"parent": 12,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"85": {
+"name": "Tirisfal Glades",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"130": {
+"name": "Silverpine Forest",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"139": {
+"name": "Eastern Plaguelands",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"141": {
+"name": "Teldrassil",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"148": {
+"name": "Darkshore",
+"parent": 0,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"209": {
+"name": "Shadowfang Keep",
+"parent": 0,
+"map": 33,
+"src": "AreaTable DB2"
+},
+"215": {
+"name": "Mulgore",
+"parent": 0,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"267": {
+"name": "Hillsbrad Foothills",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"279": {
+"name": "Dalaran",
+"parent": 36,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"331": {
+"name": "Ashenvale",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"357": {
+"name": "Feralas",
+"parent": 0,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"361": {
+"name": "Felwood",
+"parent": 0,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"400": {
+"name": "Thousand Needles",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"405": {
+"name": "Desolace",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"406": {
+"name": "Stonetalon Mountains",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"440": {
+"name": "Tanaris",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"489": {
+"name": "Thalanaar",
+"parent": 357,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"490": {
+"name": "Un'Goro Crater",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"491": {
+"name": "Razorfen Kraul",
+"parent": 0,
+"map": 47,
+"src": "AreaTable DB2"
+},
+"493": {
+"name": "Moonglade",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"616": {
+"name": "Mount Hyjal",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"618": {
+"name": "Winterspring",
+"parent": 0,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"717": {
+"name": "The Stockade",
+"parent": 0,
+"map": 34,
+"src": "AreaTable DB2"
+},
+"718": {
+"name": "Wailing Caverns",
+"parent": 0,
+"map": 43,
+"src": "AreaTable DB2"
+},
+"719": {
+"name": "Blackfathom Deeps",
+"parent": 0,
+"map": 48,
+"src": "AreaTable DB2"
+},
+"721": {
+"name": "Gnomeregan",
+"parent": 0,
+"map": 90,
+"src": "AreaTable DB2"
+},
+"722": {
+"name": "Razorfen Downs",
+"parent": 0,
+"map": 129,
+"src": "AreaTable DB2"
+},
+"796": {
+"name": "Scarlet Monastery",
+"parent": 0,
+"map": 189,
+"src": "DBCache.bin hotfix"
+},
+"976": {
+"name": "Gadgetzan",
+"parent": 440,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"1176": {
+"name": "Zul'Farrak",
+"parent": 0,
+"map": 209,
+"src": "DBCache.bin hotfix"
+},
+"1216": {
+"name": "Blackmaw Hold",
+"parent": 16,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"1337": {
+"name": "Uldaman",
+"parent": 0,
+"map": 70,
+"src": "AreaTable DB2"
+},
+"1377": {
+"name": "Silithus",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"1477": {
+"name": "The Temple of Atal'Hakkar",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"1497": {
+"name": "Undercity",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"1519": {
+"name": "Stormwind City",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"1537": {
+"name": "Ironforge",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"1581": {
+"name": "The Deadmines",
+"parent": 0,
+"map": 36,
+"src": "AreaTable DB2"
+},
+"1583": {
+"name": "Blackrock Spire",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"1584": {
+"name": "Blackrock Depths",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"1637": {
+"name": "Orgrimmar",
+"parent": 0,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"1638": {
+"name": "Thunder Bluff",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"1657": {
+"name": "Darnassus",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"1769": {
+"name": "Timbermaw Hold",
+"parent": 361,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"1977": {
+"name": "Zul'Gurub",
+"parent": 0,
+"map": 309,
+"src": "DBCache.bin hotfix"
+},
+"2017": {
+"name": "Stratholme",
+"parent": 0,
+"map": 329,
+"src": "DBCache.bin hotfix"
+},
+"2057": {
+"name": "Scholomance",
+"parent": 0,
+"map": 289,
+"src": "AreaTable DB2"
+},
+"2100": {
+"name": "Maraudon",
+"parent": 0,
+"map": 349,
+"src": "AreaTable DB2"
+},
+"2159": {
+"name": "Onyxia's Lair",
+"parent": 0,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"2255": {
+"name": "Everlook",
+"parent": 618,
+"map": 1,
+"src": "AreaTable DB2"
+},
+"2256": {
+"name": "Darkwhisper Gorge",
+"parent": 618,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"2326": {
+"name": "The Veiled Sea",
+"parent": 148,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"2437": {
+"name": "Ragefire Chasm",
+"parent": 0,
+"map": 389,
+"src": "AreaTable DB2"
+},
+"2557": {
+"name": "Dire Maul",
+"parent": 0,
+"map": 429,
+"src": "AreaTable DB2"
+},
+"2597": {
+"name": "Alterac Valley",
+"parent": 0,
+"map": 30,
+"src": "DBCache.bin hotfix"
+},
+"2657": {
+"name": "Valley of Bones",
+"parent": 16651,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"2677": {
+"name": "Blackwing Lair",
+"parent": 0,
+"map": 469,
+"src": "AreaTable DB2"
+},
+"2717": {
+"name": "Molten Core",
+"parent": 0,
+"map": 409,
+"src": "AreaTable DB2"
+},
+"3117": {
+"name": "Shalzaru's Lair",
+"parent": 357,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"3277": {
+"name": "Warsong Gulch",
+"parent": 0,
+"map": 489,
+"src": "AreaTable DB2"
+},
+"3320": {
+"name": "Warsong Lumber Mill",
+"parent": 3277,
+"map": 489,
+"src": "DBCache.bin hotfix"
+},
+"3321": {
+"name": "Silverwing Hold",
+"parent": 3277,
+"map": 489,
+"src": "DBCache.bin hotfix"
+},
+"3358": {
+"name": "Arathi Basin",
+"parent": 0,
+"map": 529,
+"src": "DBCache.bin hotfix"
+},
+"3428": {
+"name": "Ahn'Qiraj",
+"parent": 0,
+"map": 531,
+"src": "DBCache.bin hotfix"
+},
+"3429": {
+"name": "Ruins of Ahn'Qiraj",
+"parent": 0,
+"map": 509,
+"src": "AreaTable DB2"
+},
+"3456": {
+"name": "Naxxramas",
+"parent": 0,
+"map": 533,
+"src": "AreaTable DB2"
+},
+"3478": {
+"name": "Gates of Ahn'Qiraj",
+"parent": 0,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"15159": {
+"name": "The Searing Basin",
+"parent": 51,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"16003": {
+"name": "Azshara",
+"parent": 0,
+"map": 2832,
+"src": "DBCache.bin hotfix"
+},
+"16005": {
+"name": "Darkwhisper Gorge",
+"parent": 618,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"16017": {
+"name": "Desolace",
+"parent": 0,
+"map": 2832,
+"src": "AreaTable DB2"
+},
+"16018": {
+"name": "Feralas",
+"parent": 0,
+"map": 2832,
+"src": "DBCache.bin hotfix"
+},
+"16076": {
+"name": "Temple of Ahn'Qiraj",
+"parent": 0,
+"map": 531,
+"src": "AreaTable DB2"
+},
+"16114": {
+"name": "Deadwind Pass",
+"parent": 0,
+"map": 2853,
+"src": "DBCache.bin hotfix"
+},
+"16115": {
+"name": "Blasted Lands",
+"parent": 0,
+"map": 2853,
+"src": "AreaTable DB2"
+},
+"16117": {
+"name": "Stranglethorn Vale",
+"parent": 0,
+"map": 2853,
+"src": "DBCache.bin hotfix"
+},
+"16119": {
+"name": "Duskwood",
+"parent": 0,
+"map": 2853,
+"src": "DBCache.bin hotfix"
+},
+"16148": {
+"name": "Duskwood",
+"parent": 0,
+"map": 2832,
+"src": "DBCache.bin hotfix"
+},
+"16394": {
+"name": "Naxxramas",
+"parent": 0,
+"map": 2921,
+"src": "AreaTable DB2"
+},
+"16508": {
+"name": "Burning Steppes",
+"parent": 0,
+"map": 2940,
+"src": "DBCache.bin hotfix"
+},
+"16544": {
+"name": "City of Dalaran",
+"parent": 0,
+"map": 2959,
+"src": "AreaTable DB2"
+},
+"16550": {
+"name": "The Drowned City",
+"parent": 0,
+"map": 2970,
+"src": "DBCache.bin hotfix"
+},
+"16554": {
+"name": "Blackmaw Hold",
+"parent": 0,
+"map": 2974,
+"src": "DBCache.bin hotfix"
+},
+"16558": {
+"name": "Dalaran",
+"parent": 16544,
+"map": 2959,
+"src": "AreaTable DB2"
+},
+"16560": {
+"name": "City of Dalaran",
+"parent": 0,
+"map": 2959,
+"src": "AreaTable DB2"
+},
+"16587": {
+"name": "Southern Peaks",
+"parent": 16597,
+"map": 2981,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"16590": {
+"name": "Verdant Labyrinth",
+"parent": 16597,
+"map": 2981,
+"src": "DBCache.bin hotfix"
+},
+"16591": {
+"name": "Riverglades",
+"parent": 0,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"16593": {
+"name": "Zephras Isle",
+"parent": 0,
+"map": 2991,
+"src": "AreaTable DB2"
+},
+"16597": {
+"name": "Hyjal Summit",
+"parent": 0,
+"map": 2981,
+"src": "DBCache.bin hotfix"
+},
+"16603": {
+"name": "Warsong Gulch",
+"parent": 0,
+"map": 2996,
+"src": "DBCache.bin hotfix"
+},
+"16604": {
+"name": "Silverwing Hold",
+"parent": 16603,
+"map": 2996,
+"src": "DBCache.bin hotfix"
+},
+"16605": {
+"name": "Warsong Lumber Mill",
+"parent": 16603,
+"map": 2996,
+"src": "DBCache.bin hotfix"
+},
+"16606": {
+"name": "Darkspear Islands",
+"parent": 0,
+"map": 2997,
+"src": "AreaTable DB2"
+},
+"16611": {
+"name": "Ruins of Lordaeron",
+"parent": 0,
+"map": 2999,
+"src": "DBCache.bin hotfix"
+},
+"16620": {
+"name": "Alcaz Prison",
+"parent": 0,
+"map": 2994,
+"src": "AreaTable DB2"
+},
+"16638": {
+"name": "Valanaar",
+"parent": 16593,
+"map": 2991,
+"src": "AreaTable DB2"
+},
+"16651": {
+"name": "Shen'dralas",
+"parent": 0,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"16667": {
+"name": "The Shaper's Terrace",
+"parent": 0,
+"map": 3001,
+"src": "DBCache.bin hotfix"
+},
+"16675": {
+"name": "Magram Front",
+"parent": 16651,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"16676": {
+"name": "Outcast Hideaway",
+"parent": 16651,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"16677": {
+"name": "Bristleback Retreat",
+"parent": 16651,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"16678": {
+"name": "Evenshade's Overlook",
+"parent": 16651,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"16732": {
+"name": "Excavation Site: Wetlands",
+"parent": 0,
+"map": 2998,
+"src": "DBCache.bin hotfix"
+},
+"16742": {
+"name": "Forlorn Gardens",
+"parent": 16651,
+"map": 1,
+"src": "DBCache.bin hotfix"
+},
+"16756": {
+"name": "Ruins of Gilneas",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"16805": {
+"name": "The Undergrove",
+"parent": 16597,
+"map": 2981,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"16820": {
+"name": "The Forbidding Sea",
+"parent": 16591,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"16842": {
+"name": "Krol'dok Stronghold",
+"parent": 0,
+"map": 3039,
+"src": "DBCache.bin hotfix"
+},
+"16870": {
+"name": "Archimonde's Fall",
+"parent": 16597,
+"map": 2981,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"16871": {
+"name": "The Barrow Deeps",
+"parent": 0,
+"map": 3052,
+"src": "DBCache.bin hotfix"
+},
+"16919": {
+"name": "The Hall of Thanes",
+"parent": 0,
+"map": 3065,
+"src": "DBCache.bin hotfix"
+},
+"17037": {
+"name": "Sunken Hollow",
+"parent": 16550,
+"map": 2970,
+"src": "DBCache.bin hotfix"
+},
+"17038": {
+"name": "Flooded Shrine",
+"parent": 16550,
+"map": 2970,
+"src": "DBCache.bin hotfix"
+},
+"17039": {
+"name": "Deep Archives",
+"parent": 16550,
+"map": 2970,
+"src": "DBCache.bin hotfix"
+},
+"17040": {
+"name": "Altar of the Serpent",
+"parent": 16550,
+"map": 2970,
+"src": "DBCache.bin hotfix"
+},
+"17041": {
+"name": "Eternal Amphitheater",
+"parent": 16550,
+"map": 2970,
+"src": "DBCache.bin hotfix"
+},
+"17042": {
+"name": "Abyssal Dais",
+"parent": 16550,
+"map": 2970,
+"src": "DBCache.bin hotfix"
+},
+"17043": {
+"name": "The Unsinkable",
+"parent": 16550,
+"map": 2970,
+"src": "DBCache.bin hotfix"
+},
+"17046": {
+"name": "Ataal'Byzal",
+"parent": 16550,
+"map": 2970,
+"src": "DBCache.bin hotfix"
+},
+"17065": {
+"name": "Gilneas",
+"parent": 0,
+"map": 0,
+"src": "AreaTable DB2"
+},
+"17179": {
+"name": "Shimmering Cavern",
+"parent": 16871,
+"map": 3052,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"17180": {
+"name": "The Barrow Deeps",
+"parent": 16871,
+"map": 3052,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"17181": {
+"name": "Vor'danar Prison",
+"parent": 16871,
+"map": 3052,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"17182": {
+"name": "Vault of Chains",
+"parent": 16871,
+"map": 3052,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"17183": {
+"name": "Blackmaw Den",
+"parent": 16871,
+"map": 3052,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"17184": {
+"name": "Seat of the Raven",
+"parent": 16871,
+"map": 3052,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"17185": {
+"name": "Fungi Forest",
+"parent": 16871,
+"map": 3052,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"17186": {
+"name": "Lucent Grotto",
+"parent": 16871,
+"map": 3052,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"17187": {
+"name": "Silken Hollow",
+"parent": 16871,
+"map": 3052,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"17188": {
+"name": "Lair of the Seer",
+"parent": 16871,
+"map": 3052,
+"src": "C_Map.GetAreaInfo in game; parent/map inferred"
+},
+"17191": {
+"name": "Manor Mistmantle",
+"parent": 0,
+"map": 3109,
+"src": "AreaTable DB2"
+},
+"17732": {
+"name": "Excavation Site: Wetlands",
+"parent": 11,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"17824": {
+"name": "The Eventide",
+"parent": 279,
+"map": 0,
+"src": "DBCache.bin hotfix"
+},
+"17853": {
+"name": "Sunken Hollow",
+"parent": 33,
+"map": 0,
+"src": "DBCache.bin hotfix"
+}
+}

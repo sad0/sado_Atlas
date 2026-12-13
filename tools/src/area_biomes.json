@@ -1,0 +1,507 @@
+{
+"1": [
+"forest",
+"snowy",
+"mountainous"
+],
+"3": [
+"wasteland",
+"desert",
+"mountainous"
+],
+"4": [
+"wasteland",
+"desert"
+],
+"8": [
+"forest",
+"swamp",
+"haunted"
+],
+"10": [
+"forest",
+"haunted"
+],
+"11": [
+"forest",
+"swamp"
+],
+"12": [
+"forest"
+],
+"14": [
+"wasteland",
+"desert"
+],
+"15": [
+"forest",
+"swamp"
+],
+"16": [
+"forest",
+"mountainous"
+],
+"17": [
+"wasteland",
+"desert",
+"mountainous"
+],
+"25": [
+"mountainous",
+"stronghold"
+],
+"28": [
+"forest",
+"wasteland",
+"haunted"
+],
+"33": [
+"forest",
+"mountainous"
+],
+"35": [
+"forest",
+"stronghold"
+],
+"36": [
+"snowy",
+"mountainous"
+],
+"38": [
+"forest",
+"mountainous"
+],
+"40": [
+"forest",
+"wasteland"
+],
+"41": [
+"wasteland",
+"mountainous",
+"haunted"
+],
+"44": [
+"forest",
+"mountainous"
+],
+"45": [
+"forest",
+"mountainous"
+],
+"46": [
+"wasteland",
+"mountainous"
+],
+"47": [
+"forest",
+"mountainous"
+],
+"51": [
+"wasteland",
+"mountainous"
+],
+"85": [
+"forest",
+"wasteland",
+"haunted"
+],
+"130": [
+"forest",
+"wasteland",
+"haunted"
+],
+"139": [
+"forest",
+"wasteland",
+"haunted"
+],
+"141": [
+"forest"
+],
+"148": [
+"forest",
+"swamp"
+],
+"209": [
+"forest",
+"haunted",
+"stronghold"
+],
+"215": [
+"forest",
+"mountainous"
+],
+"267": [
+"forest",
+"mountainous"
+],
+"331": [
+"forest"
+],
+"357": [
+"forest",
+"swamp"
+],
+"361": [
+"forest",
+"wasteland",
+"haunted"
+],
+"400": [
+"desert",
+"mountainous"
+],
+"405": [
+"wasteland",
+"desert"
+],
+"406": [
+"forest",
+"mountainous"
+],
+"440": [
+"wasteland",
+"desert"
+],
+"489": [
+"forest"
+],
+"490": [
+"forest",
+"swamp"
+],
+"491": [
+"wasteland",
+"stronghold"
+],
+"493": [
+"forest"
+],
+"616": [
+"forest",
+"mountainous"
+],
+"618": [
+"forest",
+"snowy",
+"mountainous"
+],
+"717": [
+"underground",
+"stronghold"
+],
+"718": [
+"swamp",
+"underground"
+],
+"719": [
+"stronghold"
+],
+"721": [
+"underground",
+"stronghold"
+],
+"722": [
+"wasteland",
+"haunted",
+"stronghold"
+],
+"796": [
+"haunted",
+"stronghold"
+],
+"976": [
+"stronghold"
+],
+"1176": [
+"wasteland",
+"desert",
+"haunted",
+"stronghold"
+],
+"1337": [
+"desert",
+"underground",
+"stronghold"
+],
+"1377": [
+"wasteland",
+"desert"
+],
+"1477": [
+"swamp",
+"haunted",
+"stronghold"
+],
+"1497": [
+"wasteland",
+"haunted",
+"underground",
+"stronghold"
+],
+"1519": [
+"forest",
+"stronghold"
+],
+"1537": [
+"underground",
+"stronghold"
+],
+"1581": [
+"underground",
+"stronghold"
+],
+"1583": [
+"underground",
+"stronghold"
+],
+"1584": [
+"underground",
+"stronghold"
+],
+"1637": [
+"wasteland",
+"desert",
+"stronghold"
+],
+"1638": [
+"mountainous",
+"stronghold"
+],
+"1657": [
+"forest",
+"stronghold"
+],
+"1977": [
+"forest",
+"haunted",
+"stronghold"
+],
+"2017": [
+"wasteland",
+"haunted",
+"stronghold"
+],
+"2057": [
+"haunted",
+"stronghold"
+],
+"2100": [
+"swamp",
+"haunted",
+"underground"
+],
+"2159": [
+"underground"
+],
+"2255": [
+"stronghold"
+],
+"2437": [
+"underground"
+],
+"2557": [
+"forest",
+"haunted",
+"stronghold"
+],
+"2597": [
+"forest",
+"snowy",
+"mountainous"
+],
+"2677": [
+"underground",
+"stronghold"
+],
+"2717": [
+"underground"
+],
+"3277": [
+"forest",
+"stronghold"
+],
+"3358": [
+"forest",
+"mountainous"
+],
+"3428": [
+"desert",
+"stronghold"
+],
+"3429": [
+"desert",
+"stronghold"
+],
+"3456": [
+"haunted",
+"stronghold"
+],
+"3478": [
+"desert",
+"stronghold"
+],
+"16017": [
+"desert"
+],
+"16076": [
+"desert",
+"stronghold"
+],
+"16115": [
+"desert"
+],
+"16394": [
+"haunted",
+"stronghold"
+],
+"16544": [
+"stronghold"
+],
+"16550": [
+"swamp",
+"haunted",
+"stronghold"
+],
+"16554": [
+"forest",
+"mountainous",
+"underground",
+"stronghold"
+],
+"16558": [
+"stronghold"
+],
+"16560": [
+"stronghold"
+],
+"16587": [
+"snowy"
+],
+"16590": [
+"haunted"
+],
+"16591": [
+"forest",
+"swamp"
+],
+"16593": [
+"forest",
+"mountainous"
+],
+"16597": [
+"forest",
+"mountainous"
+],
+"16603": [
+"forest",
+"stronghold"
+],
+"16606": [
+"forest"
+],
+"16611": [
+"wasteland",
+"haunted",
+"stronghold"
+],
+"16620": [
+"underground",
+"stronghold"
+],
+"16638": [
+"forest",
+"stronghold"
+],
+"16651": [
+"forest",
+"wasteland",
+"haunted"
+],
+"16667": [
+"forest",
+"swamp"
+],
+"16732": [
+"forest",
+"swamp"
+],
+"16756": [
+"forest",
+"haunted",
+"stronghold"
+],
+"16805": [
+"swamp",
+"haunted",
+"underground"
+],
+"16842": [
+"forest",
+"mountainous",
+"stronghold"
+],
+"16870": [
+"forest",
+"mountainous"
+],
+"16871": [
+"underground"
+],
+"16919": [
+"haunted",
+"underground",
+"stronghold"
+],
+"17065": [
+"forest",
+"haunted",
+"stronghold"
+],
+"17179": [
+"snowy",
+"underground"
+],
+"17180": [
+"haunted",
+"underground"
+],
+"17181": [
+"wasteland",
+"underground",
+"stronghold"
+],
+"17182": [
+"wasteland",
+"underground",
+"stronghold"
+],
+"17183": [
+"forest",
+"swamp"
+],
+"17184": [
+"snowy",
+"underground",
+"stronghold"
+],
+"17185": [
+"forest",
+"swamp"
+],
+"17186": [
+"snowy",
+"underground"
+],
+"17187": [
+"swamp"
+],
+"17188": [
+"forest",
+"swamp"
+],
+"17191": [
+"haunted",
+"stronghold"
+]
+}

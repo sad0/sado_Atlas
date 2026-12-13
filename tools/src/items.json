@@ -1,0 +1,3058 @@
+[
+ {
+  "id": 744,
+  "name": "Thunderbrew's Boot Flask",
+  "quality": 2,
+  "ilvl": 44,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "12257": {
+    "name": "Breath of Fire",
+    "text": "Deals $12278s1 Fire damage every $m1 sec for $d1 to all enemies in front of you. Deals $s2 times as much damage to Plants. Gets you quite drunk too! Breathing fire, dealing $12278s1 Fire damage every $t1 sec"
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Plants"
+  ],
+  "how": {
+   "family:Plants": "text of spell 12257"
+  }
+ },
+ {
+  "id": 6953,
+  "name": "Verigan's Fist",
+  "quality": 3,
+  "ilvl": 31,
+  "req": 0,
+  "slot": 17,
+  "spells": {
+   "1322218": {
+    "name": "Holy Forgefire",
+    "text": "Ignite the target in the flames of the Great Forge, dealing $s1 Holyfire damage. Deals $s2 times as much damage to Fire Elementals and Earth Elementals."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Fire Elementals",
+   "Earth Elementals"
+  ],
+  "how": {
+   "family:Fire Elementals": "text of spell 1322218",
+   "family:Earth Elementals": "text of spell 1322218"
+  }
+ },
+ {
+  "id": 8708,
+  "name": "Hammer of Expertise",
+  "quality": 4,
+  "ilvl": 50,
+  "req": 40,
+  "slot": 21,
+  "spells": {
+   "1317432": {
+    "name": "Forging Strike",
+    "text": "Deal $s1 Fire damage. Deals $s2 times as much damage to Earth Elementals, Fire Elementals, and Mountain Giants."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Earth Elementals",
+   "Fire Elementals",
+   "Mountain Giants"
+  ],
+  "how": {
+   "family:Earth Elementals": "text of spell 1317432",
+   "family:Fire Elementals": "text of spell 1317432",
+   "family:Mountain Giants": "text of spell 1317432"
+  }
+ },
+ {
+  "id": 9224,
+  "name": "Potion of Demon Slaying",
+  "quality": 1,
+  "ilvl": 50,
+  "req": 40,
+  "slot": 0,
+  "spells": {
+   "11406": {
+    "name": "Potion of Demon Slaying",
+    "text": "Increases Attack Power by $s1 against Demons.  Lasts $d. Attack Power increased by $w1 against Demons."
+   }
+  },
+  "biomes": [],
+  "types": [
+   3
+  ],
+  "families": [],
+  "how": {
+   "type:3": "aura 102 (melee attack power) type mask 4 on spell 11406"
+  }
+ },
+ {
+  "id": 9372,
+  "name": "Sul'thraze the Lasher",
+  "quality": 4,
+  "ilvl": 55,
+  "req": 50,
+  "slot": 17,
+  "spells": {
+   "1294430": {
+    "name": "Rage of Sul'thraze",
+    "text": "Lash the enemy with the rage of Sul'thraze, reducing their attack power by $s2 for $d and dealing $s1 Shadow damage. After $1294431d, the target suffers an additional $1294431s1 Shadow damage. This additional Shadow damage deals $s5 times as much damage to Trolls. Attack power lowered by $s2."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Trolls"
+  ],
+  "how": {
+   "family:Trolls": "text of spell 1294430"
+  }
+ },
+ {
+  "id": 9418,
+  "name": "Stoneslayer",
+  "quality": 3,
+  "ilvl": 49,
+  "req": 44,
+  "slot": 17,
+  "spells": {
+   "12731": {
+    "name": "Strength of Stone",
+    "text": "Rend earth and stone, dealing $s1 Physical damage. Deals $s2 times as much damage to Earth Elementals, Golems, and Titan-forged."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Earth Elementals",
+   "Golems",
+   "Titan-forged"
+  ],
+  "how": {
+   "family:Earth Elementals": "text of spell 12731",
+   "family:Golems": "text of spell 12731",
+   "family:Titan-forged": "text of spell 12731"
+  }
+ },
+ {
+  "id": 9467,
+  "name": "Gahz'rilla Fang",
+  "quality": 3,
+  "ilvl": 48,
+  "req": 43,
+  "slot": 13,
+  "spells": {
+   "3742": {
+    "name": "Gahz'rilla Fang",
+    "text": "Deal $s1 Nature damage, increased by $1294477s1% per stack of Static Electricity. Deals $s2 times as much damage to Aquatic enemies."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Aquatic"
+  ],
+  "how": {
+   "family:Aquatic": "text of spell 3742"
+  }
+ },
+ {
+  "id": 10455,
+  "name": "Chained Essence of Eranikus",
+  "quality": 2,
+  "ilvl": 60,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "12766": {
+    "name": "Cloud of Chained Essence",
+    "text": "Creates a cloud of poison in a $a1 yard radius around the caster. Enemies inside the cloud suffer $1300240s1 Nature damage every $1300240t1 sec.  Deals $1300240s2 times as much damage to Trolls.  Lasts for $d. Essence of Eranikus unchained."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Trolls"
+  ],
+  "how": {
+   "family:Trolls": "text of spell 12766"
+  }
+ },
+ {
+  "id": 10645,
+  "name": "Gnomish Death Ray",
+  "quality": 1,
+  "ilvl": 48,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "13278": {
+    "name": "Gnomish Death Ray",
+    "text": "The devices charges over time using your life force and then directs a burst of energy at your opponent. Deals $s2 times as much damage to Gnomes. Charging death ray using your life force."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Gnomes"
+  ],
+  "how": {
+   "family:Gnomes": "text of spell 13278"
+  }
+ },
+ {
+  "id": 10727,
+  "name": "Goblin Dragon Gun",
+  "quality": 1,
+  "ilvl": 48,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "13183": {
+    "name": "Goblin Dragon Gun",
+    "text": "Deals $13184s1 Fire damage for $d to all targets in a cone in front of the Engineer. Deals $s2 times as much damage to Beasts.  That is unless it explodes..... Dealing $13184s1 Fire damage every $t1 sec."
+   }
+  },
+  "biomes": [],
+  "types": [
+   1
+  ],
+  "families": [
+   "Beasts"
+  ],
+  "how": {
+   "family:Beasts": "text of spell 13183",
+   "type:1": "text of spell 13183 (Beasts)"
+  }
+ },
+ {
+  "id": 10758,
+  "name": "X'caliboar",
+  "quality": 3,
+  "ilvl": 42,
+  "req": 37,
+  "slot": 17,
+  "spells": {
+   "1293787": {
+    "name": "Holy Cleaver",
+    "text": "Unleash a mighty swing, dealing $s1 Holy damage. Deals $s2 times as much damage to Undead and Swine."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [
+   "Undead",
+   "Swine"
+  ],
+  "how": {
+   "family:Undead": "text of spell 1293787",
+   "type:6": "text of spell 1293787 (Undead)",
+   "family:Swine": "text of spell 1293787"
+  }
+ },
+ {
+  "id": 10760,
+  "name": "Swine Fists",
+  "quality": 3,
+  "ilvl": 42,
+  "req": 37,
+  "slot": 10,
+  "spells": {
+   "1293783": {
+    "name": "Swine Fists",
+    "text": "Spells and attacks against Swine deal $1292675s1 Nature damage."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Murlocs",
+   "Swine"
+  ],
+  "how": {
+   "family:Murlocs": "text of spell 1292675",
+   "family:Swine": "text of spell 1293782"
+  }
+ },
+ {
+  "id": 10805,
+  "name": "Eater of the Dead",
+  "quality": 3,
+  "ilvl": 54,
+  "req": 49,
+  "slot": 21,
+  "spells": {
+   "1299869": {
+    "name": "Corpse Eater",
+    "text": "Steals $s1 life from the target enemy. Deals $s2 times as much damage to Undead."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [
+   "Undead"
+  ],
+  "how": {
+   "family:Undead": "text of spell 1299869",
+   "type:6": "text of spell 1299869 (Undead)"
+  }
+ },
+ {
+  "id": 11302,
+  "name": "Uther's Strength",
+  "quality": 3,
+  "ilvl": 52,
+  "req": 47,
+  "slot": 12,
+  "spells": {
+   "8397": {
+    "name": "Uther's Light",
+    "text": "$s1% chance when struck in melee to gain a holy shield, absorbing $10368s1 damage for $10368d. This chance is doubled in Wasteland and Haunted areas."
+   }
+  },
+  "biomes": [
+   "wasteland",
+   "haunted"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:wasteland": "text of spell 8397",
+   "biome:haunted": "text of spell 8397"
+  }
+ },
+ {
+  "id": 11750,
+  "name": "Kindling Stave",
+  "quality": 3,
+  "ilvl": 53,
+  "req": 48,
+  "slot": 17,
+  "spells": {
+   "1300781": {
+    "name": "Ignition",
+    "text": "Harmful spell casts have a chance to deal $1300782s1 Fire damage. Deals $1300782s2 times as much damage to Plants."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Plants"
+  ],
+  "how": {
+   "family:Plants": "text of spell 1300781"
+  }
+ },
+ {
+  "id": 11819,
+  "name": "Second Wind",
+  "quality": 3,
+  "ilvl": 59,
+  "req": 54,
+  "slot": 12,
+  "spells": {
+   "15604": {
+    "name": "Second Wind",
+    "text": "Restores $s1 Mana every $t1 sec for $d. This effect is doubled in Mountainous areas. Restores $s1 Mana every $t1 sec."
+   }
+  },
+  "biomes": [
+   "mountainous"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:mountainous": "text of spell 15604"
+  }
+ },
+ {
+  "id": 11920,
+  "name": "Wraith Scythe",
+  "quality": 3,
+  "ilvl": 56,
+  "req": 51,
+  "slot": 21,
+  "spells": {
+   "16414": {
+    "name": "Drain Life",
+    "text": "Steals $s1 life from target enemy. Deals $s2 times as much damage to Undead."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [
+   "Undead"
+  ],
+  "how": {
+   "family:Undead": "text of spell 16414",
+   "type:6": "text of spell 16414 (Undead)"
+  }
+ },
+ {
+  "id": 12463,
+  "name": "Drakefang Butcher",
+  "quality": 3,
+  "ilvl": 53,
+  "req": 48,
+  "slot": 17,
+  "spells": {
+   "14118": {
+    "name": "Rend",
+    "text": "Wounds the target causing them to bleed for $o1 damage over $d. Deals $s2 times as much damage to Dragonkin. Bleeding for $s1 damage every $t1 sec."
+   }
+  },
+  "biomes": [],
+  "types": [
+   2
+  ],
+  "families": [
+   "Dragonkin"
+  ],
+  "how": {
+   "family:Dragonkin": "text of spell 14118",
+   "type:2": "text of spell 14118 (Dragonkin)"
+  }
+ },
+ {
+  "id": 12930,
+  "name": "Briarwood Reed",
+  "quality": 3,
+  "ilvl": 60,
+  "req": 55,
+  "slot": 12,
+  "spells": {
+   "1318326": {
+    "name": "Briarwood Reed",
+    "text": "Increases damage and healing done by magical spells and effects by up to $s1. This effect is doubled in Marsh and Swamp areas."
+   },
+   "1318327": {
+    "name": "Briarwood Reed",
+    "text": "In a Swamp area, spell damage and healing increased by an additional $s1."
+   }
+  },
+  "biomes": [
+   "swamp"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:swamp": "text of spell 1318326"
+  }
+ },
+ {
+  "id": 13171,
+  "name": "Smokey's Lighter",
+  "quality": 2,
+  "ilvl": 61,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "17283": {
+    "name": "Smokey's Lighter",
+    "text": "Flick the lighter, dealing $s1 Fire damage to all enemies in a cone in front of you. Deals $s2 times as much damage to Plants."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Plants"
+  ],
+  "how": {
+   "family:Plants": "text of spell 17283"
+  }
+ },
+ {
+  "id": 13180,
+  "name": "Stratholme Holy Water",
+  "quality": 1,
+  "ilvl": 1,
+  "req": 0,
+  "slot": 0,
+  "spells": {
+   "17291": {
+    "name": "Stratholme Holy Water",
+    "text": "Inflicts between 438 and 562 damage to Undead in a 10 yard radius."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [
+   "Undead"
+  ],
+  "how": {
+   "family:Undead": "text of spell 17291",
+   "type:6": "text of spell 17291 (Undead)"
+  }
+ },
+ {
+  "id": 13209,
+  "name": "Seal of the Dawn",
+  "quality": 3,
+  "ilvl": 61,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "23930": {
+    "name": "Seal of the Dawn",
+    "text": "+$s1 Attack Power against Undead.  Allows the acquisition of Scourgestones on behalf of the Argent Dawn."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [],
+  "how": {
+   "type:6": "aura 102 (melee attack power) type mask 32 on spell 23930"
+  }
+ },
+ {
+  "id": 13246,
+  "name": "Argent Avenger",
+  "quality": 3,
+  "ilvl": 62,
+  "req": 0,
+  "slot": 13,
+  "spells": {
+   "17352": {
+    "name": "Argent Avenger",
+    "text": "Increases Attack Power by $s1, and Attack Power against Undead by an additional $s2 for $d. Attack Power increased by $s1. Attack Power against Undead increased by $s2."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [],
+  "how": {
+   "type:6": "aura 102 (melee attack power) type mask 32 on spell 17352"
+  }
+ },
+ {
+  "id": 13382,
+  "name": "Cannonball Runner",
+  "quality": 3,
+  "ilvl": 61,
+  "req": 56,
+  "slot": 12,
+  "spells": {
+   "6251": {
+    "name": "Summon Scarlet Cannon",
+    "text": "Summons a Scarlet Cannon that fires at targets, dealing $17501s1 Holy damage. This effect deals $s2 times as much damage to Undead enemies."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [
+   "Undead"
+  ],
+  "how": {
+   "family:Undead": "text of spell 6251",
+   "type:6": "text of spell 6251 (Undead)"
+  }
+ },
+ {
+  "id": 13966,
+  "name": "Mark of Tyranny",
+  "quality": 3,
+  "ilvl": 63,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1287842": {
+    "name": "Bastion of Tyranny",
+    "text": "Increases maximum health by $s1 for $d. This effect is doubled in Strongholds and Cities. Health increased by $w1."
+   }
+  },
+  "biomes": [
+   "stronghold"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:stronghold": "text of spell 1287842"
+  }
+ },
+ {
+  "id": 14557,
+  "name": "The Lion Horn of Stormwind",
+  "quality": 4,
+  "ilvl": 63,
+  "req": 58,
+  "slot": 12,
+  "spells": {
+   "20847": {
+    "name": "The Lion Horn of Stormwind",
+    "text": "When struck in combat has a ${$h/2}% chance of increasing all party member's armor by $18946s1 for $18946d. This chance is doubled in Strongholds and Cities."
+   }
+  },
+  "biomes": [
+   "stronghold"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:stronghold": "text of spell 20847"
+  }
+ },
+ {
+  "id": 18324,
+  "name": "Waveslicer",
+  "quality": 3,
+  "ilvl": 58,
+  "req": 53,
+  "slot": 17,
+  "spells": {
+   "1302166": {
+    "name": "Waveslicer",
+    "text": "Slice the target, dealing $s1 Nature damage. Deals $s2 times as much damage to Aquatic enemies."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Aquatic"
+  ],
+  "how": {
+   "family:Aquatic": "text of spell 1302166"
+  }
+ },
+ {
+  "id": 18348,
+  "name": "Quel'Serrar",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 21,
+  "spells": {
+   "22850": {
+    "name": "Sanctuary",
+    "text": "Grants the wielder $s1 Defense, $s2 Armor, $s3 Attack Power, and $s4 additional Attack Power against Dragonkin for $d. Armor increased by $s2, Defense increased by $s1, Attack Power increased by $s3, and Attack Power against Dragonkin increased by $s4."
+   }
+  },
+  "biomes": [],
+  "types": [
+   2
+  ],
+  "families": [],
+  "how": {
+   "type:2": "aura 102 (melee attack power) type mask 2 on spell 22850"
+  }
+ },
+ {
+  "id": 18388,
+  "name": "Stoneshatter",
+  "quality": 3,
+  "ilvl": 62,
+  "req": 57,
+  "slot": 26,
+  "spells": {
+   "1302279": {
+    "name": "Stoneshatter",
+    "text": "Shatter the target, dealing $s1 Physical damage. Deals $s2 times as much damage to Earth Elementals, Golems, and Titan-forged."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Earth Elementals",
+   "Golems",
+   "Titan-forged"
+  ],
+  "how": {
+   "family:Earth Elementals": "text of spell 1302279",
+   "family:Golems": "text of spell 1302279",
+   "family:Titan-forged": "text of spell 1302279"
+  }
+ },
+ {
+  "id": 18467,
+  "name": "Royal Seal of Eldre'Thalas",
+  "quality": 3,
+  "ilvl": 62,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1318479": {
+    "name": "Royal Seal of Eldre'Thalas",
+    "text": ""
+   }
+  },
+  "biomes": [],
+  "types": [
+   3
+  ],
+  "families": [],
+  "how": {
+   "type:3": "aura 180 (spell damage) type mask 4 on spell 1318479"
+  }
+ },
+ {
+  "id": 18469,
+  "name": "Royal Seal of Eldre'Thalas",
+  "quality": 3,
+  "ilvl": 62,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1318480": {
+    "name": "Royal Seal of Eldre'Thalas",
+    "text": "Increases Spirit by $s1 in Cavernous or Underground areas. In a Cavernous or Underground area, Spirit increased by $w1."
+   }
+  },
+  "biomes": [
+   "underground"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:underground": "AreaGroup 9324 on spell 1318480"
+  }
+ },
+ {
+  "id": 18470,
+  "name": "Royal Seal of Eldre'Thalas",
+  "quality": 3,
+  "ilvl": 62,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1318478": {
+    "name": "Royal Seal of Eldre'Thalas",
+    "text": "Increases Spirit by $s1 in Forest and Grassland areas. In a Forest or Grassland area, Spirit increased by $w1."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "AreaGroup 9161 on spell 1318478"
+  }
+ },
+ {
+  "id": 18471,
+  "name": "Royal Seal of Eldre'Thalas",
+  "quality": 3,
+  "ilvl": 62,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1318476": {
+    "name": "Royal Seal of Eldre'Thalas",
+    "text": "Increases spell damage and healing by up to $s1. Grants an additional $s3 spell damage against Demons."
+   }
+  },
+  "biomes": [],
+  "types": [
+   3
+  ],
+  "families": [
+   "Demons"
+  ],
+  "how": {
+   "type:3": "aura 180 (spell damage) type mask 4 on spell 1318476",
+   "family:Demons": "text of spell 1318476"
+  }
+ },
+ {
+  "id": 18472,
+  "name": "Royal Seal of Eldre'Thalas",
+  "quality": 3,
+  "ilvl": 62,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1318477": {
+    "name": "Royal Seal of Eldre'Thalas",
+    "text": "Restores $s1 Mana per 5 sec in Haunted areas.\r\n\r\n In a Haunted area, restoring $w1 Mana per 5 sec."
+   }
+  },
+  "biomes": [
+   "haunted"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:haunted": "AreaGroup 9202 on spell 1318477"
+  }
+ },
+ {
+  "id": 18498,
+  "name": "Hedgecutter",
+  "quality": 3,
+  "ilvl": 60,
+  "req": 55,
+  "slot": 13,
+  "spells": {
+   "1302344": {
+    "name": "Hedgecutter",
+    "text": "Slice the target with magically enhanced precision, dealing $s1 Arcane damage. Deals $s2 times as much damage to Plants."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Plants"
+  ],
+  "how": {
+   "family:Plants": "text of spell 1302344"
+  }
+ },
+ {
+  "id": 18537,
+  "name": "Counterattack Lodestone",
+  "quality": 3,
+  "ilvl": 63,
+  "req": 58,
+  "slot": 12,
+  "spells": {
+   "1318938": {
+    "name": "Counterattack Lodestone",
+    "text": "+$s1 Attack Power, doubled against Mechanical units."
+   }
+  },
+  "biomes": [],
+  "types": [
+   9
+  ],
+  "families": [],
+  "how": {
+   "type:9": "aura 102 (melee attack power) type mask 256 on spell 1318938"
+  }
+ },
+ {
+  "id": 18538,
+  "name": "Treant's Bane",
+  "quality": 4,
+  "ilvl": 63,
+  "req": 58,
+  "slot": 17,
+  "spells": {
+   "1302354": {
+    "name": "Treant Slayer",
+    "text": "Deal $s1 Fire damage. Deals $s2 times as much damage to Plants."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Plants"
+  ],
+  "how": {
+   "family:Plants": "text of spell 1302354"
+  }
+ },
+ {
+  "id": 19120,
+  "name": "Rune of the Guard Captain",
+  "quality": 2,
+  "ilvl": 51,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1318000": {
+    "name": "Authority",
+    "text": "+$s1 Attack Power. This effect is tripled in Forest and Grassland areas."
+   },
+   "1287704": {
+    "name": "Authority",
+    "text": "In a Forest or Grassland area, Attack Power increased by an additional $w1."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1318000"
+  }
+ },
+ {
+  "id": 19287,
+  "name": "Darkmoon Card: Heroism",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 12,
+  "spells": {
+   "23689": {
+    "name": "Heroism",
+    "text": "Sometimes heals bearer of $23682s1 damage when damaging an enemy in melee. This effect occurs twice as often in Strongholds and Cities."
+   }
+  },
+  "biomes": [
+   "stronghold"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:stronghold": "text of spell 23689"
+  }
+ },
+ {
+  "id": 19289,
+  "name": "Darkmoon Card: Maelstrom",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 12,
+  "spells": {
+   "23686": {
+    "name": "Lightning Strike",
+    "text": "Chance to strike your melee target with lightning for $23687s1 Nature damage. Deals $s2 times as much damage to Aquatic enemies."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Aquatic"
+  ],
+  "how": {
+   "family:Aquatic": "text of spell 23686"
+  }
+ },
+ {
+  "id": 19812,
+  "name": "Rune of the Dawn",
+  "quality": 3,
+  "ilvl": 61,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "24198": {
+    "name": "Rune of the Dawn",
+    "text": "Increases damage done to Undead by magical spells and effects by up to $s1.  Allows the acquisition of Scourgestones on behalf of the Argent Dawn."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [],
+  "how": {
+   "type:6": "aura 180 (spell damage) type mask 32 on spell 24198"
+  }
+ },
+ {
+  "id": 20147,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "23686": {
+    "name": "Lightning Strike",
+    "text": "Chance to strike your melee target with lightning for $23687s1 Nature damage. Deals $s2 times as much damage to Aquatic enemies."
+   },
+   "23689": {
+    "name": "Heroism",
+    "text": "Sometimes heals bearer of $23682s1 damage when damaging an enemy in melee. This effect occurs twice as often in Strongholds and Cities."
+   }
+  },
+  "biomes": [
+   "stronghold"
+  ],
+  "types": [],
+  "families": [
+   "Aquatic"
+  ],
+  "how": {
+   "family:Aquatic": "text of spell 23686",
+   "biome:stronghold": "text of spell 23689"
+  }
+ },
+ {
+  "id": 20512,
+  "name": "Sanctified Orb",
+  "quality": 3,
+  "ilvl": 52,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "24865": {
+    "name": "Sanctified Orb",
+    "text": "Restores $s1 Mana. This effect is doubled in Wasteland and Haunted areas."
+   }
+  },
+  "biomes": [
+   "wasteland",
+   "haunted"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:wasteland": "text of spell 24865",
+   "biome:haunted": "text of spell 24865"
+  }
+ },
+ {
+  "id": 20620,
+  "name": "Holy Mightstone",
+  "quality": 1,
+  "ilvl": 50,
+  "req": 0,
+  "slot": 0,
+  "spells": {
+   "24833": {
+    "name": "Holy Mightstone",
+    "text": "Shatters the Holy Mightstone, increasing Attack Power by $s1 against Undead and increasing Holy damage from spells and effects by up to $s2 against Undead.  Lasts $d. +$s1 Attack Power against Undead.\r\nHoly damage from spells and effects increased by up to $s2 against Undead."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [],
+  "how": {
+   "type:6": "aura 102 (melee attack power) type mask 32 on spell 24833"
+  }
+ },
+ {
+  "id": 21565,
+  "name": "Rune of Perfection",
+  "quality": 3,
+  "ilvl": 45,
+  "req": 40,
+  "slot": 12,
+  "spells": {
+   "1317443": {
+    "name": "Rune of Perfection",
+    "text": "Your spells pierce $s1 Magical Resistances. Gain an additional $1317444s1 Spell Piercing in Forest and Grassland areas."
+   },
+   "1317444": {
+    "name": "Rune of Perfection",
+    "text": ""
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1317443"
+  }
+ },
+ {
+  "id": 21566,
+  "name": "Rune of Perfection",
+  "quality": 3,
+  "ilvl": 25,
+  "req": 20,
+  "slot": 12,
+  "spells": {
+   "1315969": {
+    "name": "Rune of Perfection",
+    "text": "Your spells pierce $s1 Magical Resistances. Gain an additional $1315971s1 Spell Piercing in Forest and Grassland areas."
+   },
+   "1315971": {
+    "name": "Rune of Perfection",
+    "text": "In a Forest or Grassland area, Spell Piercing increased by an additional $s1."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1315969"
+  }
+ },
+ {
+  "id": 21567,
+  "name": "Rune of Duty",
+  "quality": 3,
+  "ilvl": 45,
+  "req": 40,
+  "slot": 12,
+  "spells": {
+   "1317441": {
+    "name": "Rune of Duty",
+    "text": "Increases all Resistances by $s1. Gain an additional $1317442s1 to all Resistances in Forest and Grassland areas."
+   },
+   "1317442": {
+    "name": "Rune of Duty",
+    "text": ""
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1317441"
+  }
+ },
+ {
+  "id": 21568,
+  "name": "Rune of Duty",
+  "quality": 3,
+  "ilvl": 25,
+  "req": 20,
+  "slot": 12,
+  "spells": {
+   "1315989": {
+    "name": "Rune of Duty",
+    "text": "Increases all Resistances by $s1. Gain an additional $1315990s1 to all Resistances in Forest and Grassland areas."
+   },
+   "1315990": {
+    "name": "Rune of Duty",
+    "text": "In a Forest or Grassland area, all Resistances increased by an additional $w1."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1315989"
+  }
+ },
+ {
+  "id": 22151,
+  "name": "Anthion's Holy Water",
+  "quality": 1,
+  "ilvl": 1,
+  "req": 0,
+  "slot": 0,
+  "spells": {
+   "17291": {
+    "name": "Stratholme Holy Water",
+    "text": "Inflicts between 438 and 562 damage to Undead in a 10 yard radius."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [
+   "Undead"
+  ],
+  "how": {
+   "family:Undead": "text of spell 17291",
+   "type:6": "text of spell 17291 (Undead)"
+  }
+ },
+ {
+  "id": 22268,
+  "name": "Draconic Infused Emblem",
+  "quality": 3,
+  "ilvl": 63,
+  "req": 58,
+  "slot": 12,
+  "spells": {
+   "1318931": {
+    "name": "Draconic Infused Emblem",
+    "text": "Chance on harmful spellcast to increase your spell damage and healing by up to $1318930s1 for $1318930d. This spell damage increase is doubled against Dragonkin."
+   }
+  },
+  "biomes": [],
+  "types": [
+   2
+  ],
+  "families": [],
+  "how": {
+   "type:2": "aura 180 (spell damage) type mask 2 on spell 1318930"
+  }
+ },
+ {
+  "id": 22321,
+  "name": "Heart of Wyrmthalak",
+  "quality": 3,
+  "ilvl": 61,
+  "req": 56,
+  "slot": 12,
+  "spells": {
+   "27656": {
+    "name": "Flame Lash",
+    "text": "Melee and Ranged attacks have a chance to deal $27655s1 Fire damage. Deals $s2 times as much damage to Orcs."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Orcs"
+  ],
+  "how": {
+   "family:Orcs": "text of spell 27656"
+  }
+ },
+ {
+  "id": 209678,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "423299": {
+    "name": "Beast Slayer Equip Bonus",
+    "text": "Increases damage done to Beasts with physical attacks by $s1. "
+   }
+  },
+  "biomes": [],
+  "types": [
+   1
+  ],
+  "families": [],
+  "how": {
+   "type:1": "aura 59 (damage) type mask 1 on spell 423299"
+  }
+ },
+ {
+  "id": 221474,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "12766": {
+    "name": "Cloud of Chained Essence",
+    "text": "Creates a cloud of poison in a $a1 yard radius around the caster. Enemies inside the cloud suffer $1300240s1 Nature damage every $1300240t1 sec.  Deals $1300240s2 times as much damage to Trolls.  Lasts for $d. Essence of Eranikus unchained."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Trolls"
+  ],
+  "how": {
+   "family:Trolls": "text of spell 12766"
+  }
+ },
+ {
+  "id": 223527,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "3742": {
+    "name": "Gahz'rilla Fang",
+    "text": "Deal $s1 Nature damage, increased by $1294477s1% per stack of Static Electricity. Deals $s2 times as much damage to Aquatic enemies."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Aquatic"
+  ],
+  "how": {
+   "family:Aquatic": "text of spell 3742"
+  }
+ },
+ {
+  "id": 224280,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "452474": {
+    "name": "Defense of the Dragonflights",
+    "text": "Raise Suzerain for $d1, reducing spell damage taken by $s1%.  If struck by a Dragon's Breath, gain Rage of the Suzerain, granting $469025s1% bonus damage against Dragons for $469025d1. Spell damage reduced by $s1%."
+   }
+  },
+  "biomes": [],
+  "types": [
+   2
+  ],
+  "families": [
+   "Dragonkin"
+  ],
+  "how": {
+   "family:Dragonkin": "text of spell 452474",
+   "type:2": "text of spell 452474 (Dragonkin)"
+  }
+ },
+ {
+  "id": 227941,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "16414": {
+    "name": "Drain Life",
+    "text": "Steals $s1 life from target enemy. Deals $s2 times as much damage to Undead."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [
+   "Undead"
+  ],
+  "how": {
+   "family:Undead": "text of spell 16414",
+   "type:6": "text of spell 16414 (Undead)"
+  }
+ },
+ {
+  "id": 227967,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "15604": {
+    "name": "Second Wind",
+    "text": "Restores $s1 Mana every $t1 sec for $d. This effect is doubled in Mountainous areas. Restores $s1 Mana every $t1 sec."
+   }
+  },
+  "biomes": [
+   "mountainous"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:mountainous": "text of spell 15604"
+  }
+ },
+ {
+  "id": 233490,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1214125": {
+    "name": "Obsidian Edged",
+    "text": "Chance on direct spell damage or melee attack to deal $1213941s1 Fire damage to your target. Deals extra damage to Silithid creatures in Silithus on almost every hit."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Silithid"
+  ],
+  "how": {
+   "family:Silithid": "text of spell 1214125"
+  }
+ },
+ {
+  "id": 233491,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1214125": {
+    "name": "Obsidian Edged",
+    "text": "Chance on direct spell damage or melee attack to deal $1213941s1 Fire damage to your target. Deals extra damage to Silithid creatures in Silithus on almost every hit."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Silithid"
+  ],
+  "how": {
+   "family:Silithid": "text of spell 1214125"
+  }
+ },
+ {
+  "id": 233796,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1214125": {
+    "name": "Obsidian Edged",
+    "text": "Chance on direct spell damage or melee attack to deal $1213941s1 Fire damage to your target. Deals extra damage to Silithid creatures in Silithus on almost every hit."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Silithid"
+  ],
+  "how": {
+   "family:Silithid": "text of spell 1214125"
+  }
+ },
+ {
+  "id": 233797,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1214125": {
+    "name": "Obsidian Edged",
+    "text": "Chance on direct spell damage or melee attack to deal $1213941s1 Fire damage to your target. Deals extra damage to Silithid creatures in Silithus on almost every hit."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Silithid"
+  ],
+  "how": {
+   "family:Silithid": "text of spell 1214125"
+  }
+ },
+ {
+  "id": 233798,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1214125": {
+    "name": "Obsidian Edged",
+    "text": "Chance on direct spell damage or melee attack to deal $1213941s1 Fire damage to your target. Deals extra damage to Silithid creatures in Silithus on almost every hit."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Silithid"
+  ],
+  "how": {
+   "family:Silithid": "text of spell 1214125"
+  }
+ },
+ {
+  "id": 233801,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1214125": {
+    "name": "Obsidian Edged",
+    "text": "Chance on direct spell damage or melee attack to deal $1213941s1 Fire damage to your target. Deals extra damage to Silithid creatures in Silithus on almost every hit."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Silithid"
+  ],
+  "how": {
+   "family:Silithid": "text of spell 1214125"
+  }
+ },
+ {
+  "id": 233985,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1213935": {
+    "name": "The Fumigator",
+    "text": "Explodes when triggered dealing $s1 Fire damage to all enemies nearby and $s2 damage to you.  Deals extra damage to Silithid creatures in Silithus."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Silithid"
+  ],
+  "how": {
+   "family:Silithid": "text of spell 1213935"
+  }
+ },
+ {
+  "id": 234428,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1214125": {
+    "name": "Obsidian Edged",
+    "text": "Chance on direct spell damage or melee attack to deal $1213941s1 Fire damage to your target. Deals extra damage to Silithid creatures in Silithus on almost every hit."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Silithid"
+  ],
+  "how": {
+   "family:Silithid": "text of spell 1214125"
+  }
+ },
+ {
+  "id": 234434,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1214143": {
+    "name": "Obsidian Edged",
+    "text": "Chance on ranged hit to deal $1213941s1 Fire damage to your target.  Deals extra damage to Silithid creatures in Silithus on almost every hit."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Silithid"
+  ],
+  "how": {
+   "family:Silithid": "text of spell 1214143"
+  }
+ },
+ {
+  "id": 237810,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1223689": {
+    "name": "Consecrated Two-Handed Weapon",
+    "text": "While applied to target two-handed weapon it increases attack power against undead by $1223687s1. Lasts for 1 hour."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [],
+  "how": {
+   "type:6": "aura 102 (melee attack power) type mask 32 on spell 1223687"
+  }
+ },
+ {
+  "id": 249397,
+  "name": "Tenets of the Silver Hand",
+  "quality": 3,
+  "ilvl": 25,
+  "req": 20,
+  "slot": 28,
+  "spells": {
+   "1302545": {
+    "name": "Increased Damage Undead 01",
+    "text": "Increases your damage against Undead by $s1%."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [
+   "Undead"
+  ],
+  "how": {
+   "type:6": "aura 168 (damage %) type mask 32 on spell 1302545",
+   "family:Undead": "text of spell 1302545"
+  }
+ },
+ {
+  "id": 249469,
+  "name": "Frozen Heart of the Mountain",
+  "quality": 3,
+  "ilvl": 55,
+  "req": 50,
+  "slot": 12,
+  "spells": {
+   "1249110": {
+    "name": "Chthonic Power",
+    "text": "Increases Frost and Shadow spell damage done by up to $s1 for $d. This effect is doubled in Snowy areas. Frost and Shadow spell damage done increased by up to $w1."
+   }
+  },
+  "biomes": [
+   "snowy"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:snowy": "text of spell 1249110"
+  }
+ },
+ {
+  "id": 249470,
+  "name": "Molten Heart of the Mountain",
+  "quality": 3,
+  "ilvl": 55,
+  "req": 50,
+  "slot": 12,
+  "spells": {
+   "1249113": {
+    "name": "Molten Fury",
+    "text": "Increases Attack Power by $s1 for $d. This effect is doubled in Volcanic areas. Attack Power Increased by $w1."
+   }
+  },
+  "biomes": [
+   "volcanic"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:volcanic": "text of spell 1249113"
+  }
+ },
+ {
+  "id": 250954,
+  "name": "Potion of Elemental Purging",
+  "quality": 1,
+  "ilvl": 55,
+  "req": 40,
+  "slot": 0,
+  "spells": {
+   "1252558": {
+    "name": "Potion of Elemental Purging",
+    "text": "Increases Spell Damage by $s1 against Elementals. Lasts $d. Spell Damage increased by $s1 against Elementals."
+   }
+  },
+  "biomes": [],
+  "types": [
+   4
+  ],
+  "families": [],
+  "how": {
+   "type:4": "aura 180 (spell damage) type mask 8 on spell 1252558"
+  }
+ },
+ {
+  "id": 250955,
+  "name": "Potion of Beast Slaying",
+  "quality": 1,
+  "ilvl": 55,
+  "req": 40,
+  "slot": 0,
+  "spells": {
+   "1252559": {
+    "name": "Potion of Beast Slaying",
+    "text": "Increases Attack Power by $s1 against Beasts. Lasts $d. Attack Power increased by $w1 against Beasts."
+   }
+  },
+  "biomes": [],
+  "types": [
+   1
+  ],
+  "families": [],
+  "how": {
+   "type:1": "aura 102 (melee attack power) type mask 1 on spell 1252559"
+  }
+ },
+ {
+  "id": 260205,
+  "name": "Highborne Research Tablet",
+  "quality": 2,
+  "ilvl": 55,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1318159": {
+    "name": "Ancient Power",
+    "text": "Chance on hit to deal $1265634s1 Arcane damage. Deals $s1 times as much damage to Naga and Satyrs."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Naga",
+   "Satyrs"
+  ],
+  "how": {
+   "family:Naga": "text of spell 1318159",
+   "family:Satyrs": "text of spell 1318159"
+  }
+ },
+ {
+  "id": 267369,
+  "name": "Wolfsbane",
+  "quality": 3,
+  "ilvl": 31,
+  "req": 0,
+  "slot": 17,
+  "spells": {
+   "1282503": {
+    "name": "Blazewind Blast",
+    "text": "Sear the target with a vortex of blazing wind, dealing $s1 Holystorm damage. Deals $s2 times as much damage to Wolves and Worgen."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Wolves",
+   "Worgen"
+  ],
+  "how": {
+   "family:Wolves": "text of spell 1282503",
+   "family:Worgen": "text of spell 1282503"
+  }
+ },
+ {
+  "id": 270225,
+  "name": "Jewel of the Guard Captain",
+  "quality": 2,
+  "ilvl": 51,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1287561": {
+    "name": "Stolen Power",
+    "text": "Increases damage and healing done by magical spells and effects by up to $s1. This effect is tripled in Forest and Grassland areas."
+   },
+   "1318002": {
+    "name": "Stolen Power",
+    "text": "In a Forest or Grassland area, damage and healing done by magical spells and effects increased by an additional $w1."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1287561"
+  }
+ },
+ {
+  "id": 270226,
+  "name": "Golden Banana",
+  "quality": 2,
+  "ilvl": 50,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1287571": {
+    "name": "Monkey Business",
+    "text": "Increases all attributes by $s1 for $d. Effect and duration are doubled in Forest and Grassland areas. All attributes increased by $w1."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1287571"
+  }
+ },
+ {
+  "id": 270275,
+  "name": "Cleansed Vilebranch Medallion",
+  "quality": 2,
+  "ilvl": 51,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1317999": {
+    "name": "Authority",
+    "text": ""
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "AreaGroup 9161 on spell 1317999"
+  }
+ },
+ {
+  "id": 270276,
+  "name": "Cleansed Vilebranch Icon",
+  "quality": 2,
+  "ilvl": 51,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1318003": {
+    "name": "Stolen Power",
+    "text": "In a Forest or Grassland, damage and healing done by magical spells and effects increased by an additional $w1."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "AreaGroup 9161 on spell 1318003"
+  }
+ },
+ {
+  "id": 271903,
+  "name": "Enriched Seal",
+  "quality": 3,
+  "ilvl": 53,
+  "req": 48,
+  "slot": 12,
+  "spells": {
+   "1318132": {
+    "name": "Enriched Seal",
+    "text": ""
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "AreaGroup 9161 on spell 1318132"
+  }
+ },
+ {
+  "id": 271904,
+  "name": "Volunteer's Lucky Seal",
+  "quality": 3,
+  "ilvl": 38,
+  "req": 33,
+  "slot": 12,
+  "spells": {
+   "1316057": {
+    "name": "Volunteer's Lucky Seal",
+    "text": "Increases all Resistances by $s1. Gain an additional $1316058s1 to all Resistances in Forest and Grassland areas."
+   },
+   "1316058": {
+    "name": "Volunteer's Lucky Seal",
+    "text": ""
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1316057"
+  }
+ },
+ {
+  "id": 271905,
+  "name": "Enriched Seal",
+  "quality": 3,
+  "ilvl": 38,
+  "req": 33,
+  "slot": 12,
+  "spells": {
+   "1316053": {
+    "name": "Enriched Seal",
+    "text": "Restores $s1 Mana per 5 sec. Restores an additional $1316054s1 Mana per 5 sec in Forest and Grassland areas."
+   },
+   "1316054": {
+    "name": "Enriched Seal",
+    "text": "In a Forest or Grassland area, restoring an additional $s1 Mana every 5 sec."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1316053"
+  }
+ },
+ {
+  "id": 271906,
+  "name": "Volunteer's Lucky Seal",
+  "quality": 3,
+  "ilvl": 53,
+  "req": 48,
+  "slot": 12,
+  "spells": {
+   "1318102": {
+    "name": "Volunteer's Lucky Seal",
+    "text": "Increases all Resistances by $s1. Gain an additional $1318103s1 to all Resistances in Forest and Grassland areas."
+   },
+   "1318103": {
+    "name": "Volunteer's Lucky Seal",
+    "text": ""
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1318102"
+  }
+ },
+ {
+  "id": 272059,
+  "name": "Darkspear Voodoo Seal",
+  "quality": 3,
+  "ilvl": 38,
+  "req": 33,
+  "slot": 12,
+  "spells": {
+   "1316056": {
+    "name": "Darkspear Voodoo Seal",
+    "text": ""
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "AreaGroup 9161 on spell 1316056"
+  }
+ },
+ {
+  "id": 272060,
+  "name": "Relentless Raider's Seal",
+  "quality": 3,
+  "ilvl": 53,
+  "req": 48,
+  "slot": 12,
+  "spells": {
+   "1318130": {
+    "name": "Relentless Raider's Seal",
+    "text": ""
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "AreaGroup 9161 on spell 1318130"
+  }
+ },
+ {
+  "id": 272061,
+  "name": "Darkspear Voodoo Seal",
+  "quality": 3,
+  "ilvl": 53,
+  "req": 48,
+  "slot": 12,
+  "spells": {
+   "1318124": {
+    "name": "Darkspear Voodoo Seal",
+    "text": "Restores $s1 Mana per 5 sec. Restores an additional $1318125s1 Mana per 5 sec in Forest and Grassland areas."
+   },
+   "1318125": {
+    "name": "Darkspear Voodoo Seal",
+    "text": ""
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1318124"
+  }
+ },
+ {
+  "id": 272062,
+  "name": "Relentless Raider's Seal",
+  "quality": 3,
+  "ilvl": 38,
+  "req": 33,
+  "slot": 12,
+  "spells": {
+   "1316051": {
+    "name": "Raider's Seal",
+    "text": "Increases all Resistances by $s1. Gain an additional $1316052s1 to all Resistances in Forest and Grassland areas."
+   },
+   "1316052": {
+    "name": "Raider's Seal",
+    "text": ""
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1316051"
+  }
+ },
+ {
+  "id": 272440,
+  "name": "Defender's Grip Stabilizer",
+  "quality": 3,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 12,
+  "spells": {
+   "1291105": {
+    "name": "Stabilized",
+    "text": "Increases your Block chance by $s1% for $d. This effect is doubled in Strongholds and Cities. Block Chance increased by $w1%."
+   }
+  },
+  "biomes": [
+   "stronghold"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:stronghold": "text of spell 1291105"
+  }
+ },
+ {
+  "id": 273472,
+  "name": "Enchant Weapon - Minor Beastslayer",
+  "quality": 1,
+  "ilvl": 1,
+  "req": 1,
+  "slot": 0,
+  "spells": {
+   "7786": {
+    "name": "Enchant Weapon - Minor Beastslayer",
+    "text": "Permanently enchant a Melee Weapon to do 2 additional points of damage to Beasts."
+   }
+  },
+  "biomes": [],
+  "types": [
+   1
+  ],
+  "families": [
+   "Beasts"
+  ],
+  "how": {
+   "family:Beasts": "text of spell 7786",
+   "type:1": "text of spell 7786 (Beasts)"
+  }
+ },
+ {
+  "id": 273506,
+  "name": "Enchant Weapon - Lesser Beastslayer",
+  "quality": 1,
+  "ilvl": 1,
+  "req": 1,
+  "slot": 0,
+  "spells": {
+   "13653": {
+    "name": "Enchant Weapon - Lesser Beastslayer",
+    "text": "Permanently enchant a Melee Weapon to do 6 additional points of damage to Beasts."
+   }
+  },
+  "biomes": [],
+  "types": [
+   1
+  ],
+  "families": [
+   "Beasts"
+  ],
+  "how": {
+   "family:Beasts": "text of spell 13653",
+   "type:1": "text of spell 13653 (Beasts)"
+  }
+ },
+ {
+  "id": 273507,
+  "name": "Enchant Weapon - Lesser Elemental Slayer",
+  "quality": 1,
+  "ilvl": 1,
+  "req": 1,
+  "slot": 0,
+  "spells": {
+   "13655": {
+    "name": "Enchant Weapon - Lesser Elemental Slayer",
+    "text": "Permanently enchant a Melee Weapon to do 6 additional damage against Elementals."
+   }
+  },
+  "biomes": [],
+  "types": [
+   4
+  ],
+  "families": [
+   "Elementals"
+  ],
+  "how": {
+   "family:Elementals": "text of spell 13655",
+   "type:4": "text of spell 13655 (Elementals)"
+  }
+ },
+ {
+  "id": 273817,
+  "name": "Graverobber's Shovel",
+  "quality": 3,
+  "ilvl": 28,
+  "req": 23,
+  "slot": 17,
+  "spells": {
+   "1319047": {
+    "name": "Graverobber's Shovel",
+    "text": "+$s1 Attack Power, doubled against Undead targets."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [],
+  "how": {
+   "type:6": "aura 102 (melee attack power) type mask 32 on spell 1319047"
+  }
+ },
+ {
+  "id": 273840,
+  "name": "Cursed Murloc Eye",
+  "quality": 3,
+  "ilvl": 29,
+  "req": 24,
+  "slot": 12,
+  "spells": {
+   "1292674": {
+    "name": "Cursed Murloc Eye",
+    "text": "Spells and attacks deal $1292675s1 Shadow damage. Deals $s1 times as much damage to Murlocs."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Murlocs"
+  ],
+  "how": {
+   "family:Murlocs": "text of spell 1292674"
+  }
+ },
+ {
+  "id": 274265,
+  "name": "Brush Cutter",
+  "quality": 2,
+  "ilvl": 57,
+  "req": 0,
+  "slot": 13,
+  "spells": {
+   "1293518": {
+    "name": "Grass Killer",
+    "text": "Assault the target with a dangerous toxin, dealing $s1 Nature damage. Deals $s2 times as much damage to Plants."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Plants"
+  ],
+  "how": {
+   "family:Plants": "text of spell 1293518"
+  }
+ },
+ {
+  "id": 274271,
+  "name": "Deadhead Blade",
+  "quality": 2,
+  "ilvl": 57,
+  "req": 0,
+  "slot": 13,
+  "spells": {
+   "1293518": {
+    "name": "Grass Killer",
+    "text": "Assault the target with a dangerous toxin, dealing $s1 Nature damage. Deals $s2 times as much damage to Plants."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Plants"
+  ],
+  "how": {
+   "family:Plants": "text of spell 1293518"
+  }
+ },
+ {
+  "id": 274386,
+  "name": "Toy Soldier",
+  "quality": 2,
+  "ilvl": 58,
+  "req": 0,
+  "slot": 12,
+  "spells": {
+   "1293820": {
+    "name": "Toy Soldier",
+    "text": "Increases your chance to Dodge by $s1% for $d. This effect is doubled in Strongholds and Cities. Chance to dodge increased by $w1%."
+   }
+  },
+  "biomes": [
+   "stronghold"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:stronghold": "text of spell 1293820"
+  }
+ },
+ {
+  "id": 274609,
+  "name": "Serpentbane Crown",
+  "quality": 3,
+  "ilvl": 42,
+  "req": 37,
+  "slot": 1,
+  "spells": {
+   "1295039": {
+    "name": "Serpentbane",
+    "text": "Inflict $s1 Fire damage to your current target and an additional $o2 damage over $d. Inflicts $s3 times as much damage to Beast and Serpentine targets. $w2 Fire damage every $t2 sec."
+   }
+  },
+  "biomes": [],
+  "types": [
+   1
+  ],
+  "families": [
+   "Beasts",
+   "Serpentine"
+  ],
+  "how": {
+   "family:Beasts": "text of spell 1295039",
+   "type:1": "text of spell 1295039 (Beasts)",
+   "family:Serpentine": "text of spell 1295039"
+  }
+ },
+ {
+  "id": 274648,
+  "name": "The Desert Rose",
+  "quality": 3,
+  "ilvl": 47,
+  "req": 42,
+  "slot": 12,
+  "spells": {
+   "1294646": {
+    "name": "The Desert Rose",
+    "text": "Increases mount speed by $s1% in Desert areas. In a Desert area, mounted speed increased by $s1%."
+   }
+  },
+  "biomes": [
+   "desert"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:desert": "AreaGroup 9097 on spell 1294646"
+  }
+ },
+ {
+  "id": 274759,
+  "name": "Everlook Pathcarver",
+  "quality": 3,
+  "ilvl": 55,
+  "req": 50,
+  "slot": 12,
+  "spells": {
+   "1295270": {
+    "name": "Prototype Pathcarver",
+    "text": "Deal $s1 Physical damage split between up to $s3 nearby enemies. Deals $s2 times as much damage to Plants."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Plants"
+  ],
+  "how": {
+   "family:Plants": "text of spell 1295270"
+  }
+ },
+ {
+  "id": 274760,
+  "name": "Everlook Delivery Bot",
+  "quality": 3,
+  "ilvl": 55,
+  "req": 50,
+  "slot": 12,
+  "spells": {
+   "1295271": {
+    "name": "Everlook Delivery Bot",
+    "text": "Marks a target for delivery. After landing $s1 to $s2 spells or attacks, deal $1295633s1 Fire damage. Number of spells or attacks is halved in Snowy areas. Marked for delivery."
+   }
+  },
+  "biomes": [
+   "snowy"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:snowy": "text of spell 1295271"
+  }
+ },
+ {
+  "id": 274963,
+  "name": "Rot-Covered Harpoon",
+  "quality": 2,
+  "ilvl": 42,
+  "req": 0,
+  "slot": 17,
+  "spells": {
+   "1295744": {
+    "name": "Rot",
+    "text": "Diseases target for $s1 Nature damage every $t1 sec for $d. Deals $s2 times as much damage to Aquatic enemies. $s1 Nature damage inflicted every $t1 sec."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Aquatic"
+  ],
+  "how": {
+   "family:Aquatic": "text of spell 1295744"
+  }
+ },
+ {
+  "id": 276419,
+  "name": "Lightcrest Hammer",
+  "quality": 3,
+  "ilvl": 60,
+  "req": 55,
+  "slot": 13,
+  "spells": {
+   "1299631": {
+    "name": "Smite",
+    "text": "Smites a target for $s1 Holy damage. Deals $s2 times as much damage to Undead."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [
+   "Undead"
+  ],
+  "how": {
+   "family:Undead": "text of spell 1299631",
+   "type:6": "text of spell 1299631 (Undead)"
+  }
+ },
+ {
+  "id": 276786,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1309318": {
+    "name": "Avatar of Vengeance",
+    "text": "Increases Attack Power by $s1 for $d. This effect is doubled against Demons. Attack Power increased by $s1. This effect is doubled against Demons."
+   }
+  },
+  "biomes": [],
+  "types": [
+   3
+  ],
+  "families": [],
+  "how": {
+   "type:3": "aura 102 (melee attack power) type mask 4 on spell 1309318"
+  }
+ },
+ {
+  "id": 277844,
+  "name": "Mirage Mirror",
+  "quality": 2,
+  "ilvl": 40,
+  "req": 35,
+  "slot": 12,
+  "spells": {
+   "1302833": {
+    "name": "Mirage Mirror",
+    "text": "Increases movement speed by $s1% for $d. While out of combat in Desert areas, gain an additional $s2% movement speed and become invisible. Increases movement speed by $w1%."
+   }
+  },
+  "biomes": [
+   "desert"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:desert": "text of spell 1302833"
+  }
+ },
+ {
+  "id": 277910,
+  "name": "Mysticbloom Seed",
+  "quality": 2,
+  "ilvl": 40,
+  "req": 35,
+  "slot": 12,
+  "spells": {
+   "1302874": {
+    "name": "Mysticbloom Seed",
+    "text": "Stuns and heals you for $o1 over $d. In Forest and Grassland areas, gain $1302875s1 Stamina for $1302875d. Healing for $s1 Health every $t1 sec."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "text of spell 1302874"
+  }
+ },
+ {
+  "id": 277950,
+  "name": "Wastewanderer Rations",
+  "quality": 2,
+  "ilvl": 40,
+  "req": 35,
+  "slot": 12,
+  "spells": {
+   "1302968": {
+    "name": "Wastewanderer Rations",
+    "text": "Your Well Fed buffs metabolize $s2% slower. This effect is increased by an additional $s1% in Wasteland areas."
+   }
+  },
+  "biomes": [
+   "wasteland"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:wasteland": "text of spell 1302968"
+  }
+ },
+ {
+  "id": 278211,
+  "name": "Grovewalker Treads",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 8,
+  "spells": {
+   "1306076": {
+    "name": "Grovewalker",
+    "text": "Movement speed increased by $s1% in Forest and Grassland areas. In a Forest or Grassland area, movement speed increased by $s1%."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "AreaGroup 9161 on spell 1306076"
+  }
+ },
+ {
+  "id": 278217,
+  "name": "Wyr'raendor, the Rotcleaver",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 17,
+  "spells": {
+   "1306622": {
+    "name": "Rotcleaver",
+    "text": "Deal $s1 Nature damage to the target and their nearest ally. Deals $s2 times as much damage to Plants and Undead."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [
+   "Plants",
+   "Undead"
+  ],
+  "how": {
+   "family:Plants": "text of spell 1306622",
+   "family:Undead": "text of spell 1306622",
+   "type:6": "text of spell 1306622 (Undead)"
+  }
+ },
+ {
+  "id": 278223,
+  "name": "Fang of the Forlorn",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 21,
+  "spells": {
+   "1306905": {
+    "name": "Fang of the Forlorn",
+    "text": "Increases healing done by up to $s1 and damage done by up to $s2 for all magical spells and effects while in Snowy areas. In a Snowy area, healing done increased by up to $w1 and spell damage done increased by up to $w2."
+   }
+  },
+  "biomes": [
+   "snowy"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:snowy": "AreaGroup 9164 on spell 1306905"
+  }
+ },
+ {
+  "id": 278224,
+  "name": "Yjn'raathma, Sword of the Still Wind",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 13,
+  "spells": {
+   "1306933": {
+    "name": "Yjn'raathma, Sword of the Still Wind",
+    "text": "Blasts a target for $s1 Frost damage. In Snowy areas, also deals an additional $1306934s1 Fire damage."
+   }
+  },
+  "biomes": [
+   "snowy"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:snowy": "text of spell 1306933"
+  }
+ },
+ {
+  "id": 278229,
+  "name": "Soulrip Staff",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 17,
+  "spells": {
+   "1307315": {
+    "name": "Soulrip",
+    "text": "Chance on harmful spell cast to deal $1307288s1 Shadow damage to the target and drain $1307288s3 Mana. Deals $1307288s2 times as much damage to Undead.\r\n"
+   }
+  },
+  "biomes": [],
+  "types": [
+   6
+  ],
+  "families": [
+   "Undead"
+  ],
+  "how": {
+   "family:Undead": "text of spell 1307315",
+   "type:6": "text of spell 1307315 (Undead)"
+  }
+ },
+ {
+  "id": 278250,
+  "name": "Sporebloom Bracers",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 9,
+  "spells": {
+   "1306672": {
+    "name": "Sporebloom",
+    "text": "Restores $s1 Health per 5 sec in Swamp areas. In a Swamp area, restoring $s1 Health every 5 sec."
+   }
+  },
+  "biomes": [
+   "swamp"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:swamp": "AreaGroup 9162 on spell 1306672"
+  }
+ },
+ {
+  "id": 278253,
+  "name": "Fallen Grove Sabatons",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 8,
+  "spells": {
+   "1306632": {
+    "name": "Fallen Grove Walker",
+    "text": "Restores $s1 Mana per 5 sec in Wasteland areas. In a Wasteland area, restoring $s1 Mana every 5 sec."
+   }
+  },
+  "biomes": [
+   "wasteland"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:wasteland": "AreaGroup 9163 on spell 1306632"
+  }
+ },
+ {
+  "id": 278268,
+  "name": "Girdle of Living Granite",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 6,
+  "spells": {
+   "1306699": {
+    "name": "Living Granite",
+    "text": "Increases healing done by up to $s1 and damage done by up to $s2 for all magical spells and effects while in Mountainous areas. In a Mountainous area, healing done increased by up to $w1 and spell damage done increased by up to $w2."
+   }
+  },
+  "biomes": [
+   "mountainous"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:mountainous": "AreaGroup 9165 on spell 1306699"
+  }
+ },
+ {
+  "id": 278304,
+  "name": "Prism of Duality",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 12,
+  "spells": {
+   "1308128": {
+    "name": "Prism of Duality",
+    "text": "Chance on harmful spellcast to deal $1308132s1 Nature or Arcane damage. Deals $s1 times as much damage to Elves."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Elves"
+  ],
+  "how": {
+   "family:Elves": "text of spell 1308128"
+  }
+ },
+ {
+  "id": 278316,
+  "name": "Froststride Sabatons",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 8,
+  "spells": {
+   "1306908": {
+    "name": "Froststrider",
+    "text": "Movement speed increased by $s1% in Snowy areas. In a Snowy area, movement speed increased by $s1%."
+   }
+  },
+  "biomes": [
+   "snowy"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:snowy": "AreaGroup 9164 on spell 1306908"
+  }
+ },
+ {
+  "id": 278433,
+  "name": "Loop of Lingering Echoes",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 11,
+  "spells": {
+   "1307199": {
+    "name": "Loop of Lingering Echoes",
+    "text": "In a Haunted area, Attack Power increased by an additional $w1."
+   },
+   "1318328": {
+    "name": "Loop of Lingering Echoes",
+    "text": "+$s1 Attack Power. In Haunted areas, gain an additional $1307199s1 Attack Power."
+   }
+  },
+  "biomes": [
+   "haunted"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:haunted": "AreaGroup 9202 on spell 1307199"
+  }
+ },
+ {
+  "id": 278450,
+  "name": "Phantomspeaker Mask",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 1,
+  "spells": {
+   "1307334": {
+    "name": "Phantomspeaker Mask",
+    "text": "Increases healing done by up to $s1 and damage done by up to $s2 for all magical spells and effects while in Haunted areas. In a Haunted area, healing done increased by up to $w1 and spell damage done increased by up to $w2."
+   }
+  },
+  "biomes": [
+   "haunted"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:haunted": "AreaGroup 9202 on spell 1307334"
+  }
+ },
+ {
+  "id": 278461,
+  "name": "Secare'alas, Edge of Shattering Skies",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 13,
+  "spells": {
+   "1307696": {
+    "name": "Skyshatter",
+    "text": "Deal $s1 Nature damage to the target. Deals $s2 times as much damage to Dragonkin and Winged enemies."
+   }
+  },
+  "biomes": [],
+  "types": [
+   2
+  ],
+  "families": [
+   "Dragonkin",
+   "Winged"
+  ],
+  "how": {
+   "family:Dragonkin": "text of spell 1307696",
+   "type:2": "text of spell 1307696 (Dragonkin)",
+   "family:Winged": "text of spell 1307696"
+  }
+ },
+ {
+  "id": 278480,
+  "name": "Foreststalker Treads",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 8,
+  "spells": {
+   "1308022": {
+    "name": "Foreststalker",
+    "text": "Increases your effective stealth level by ${$s1/5} in Forest and Grassland areas. In a Forest or Grassland area, Stealth level increased."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "AreaGroup 9161 on spell 1308022"
+  }
+ },
+ {
+  "id": 278611,
+  "name": "Legguards of Bitter Cold",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 7,
+  "spells": {
+   "1308516": {
+    "name": "Bitter Cold",
+    "text": "Improves your chance to get a critical strike by ${$s1}.1%. This effect is doubled in Snowy areas."
+   },
+   "1308511": {
+    "name": "Bitter Cold",
+    "text": "In a Snowy area, critical strike chance increased by an additional $s1%."
+   }
+  },
+  "biomes": [
+   "snowy"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:snowy": "text of spell 1308516"
+  }
+ },
+ {
+  "id": 278656,
+  "name": "Snowrunners",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 8,
+  "spells": {
+   "1308351": {
+    "name": "Snowrunners",
+    "text": "Increases damage and healing done by up to $s1 for all magical spells and effects. This effect is doubled in Snowy areas."
+   },
+   "1308352": {
+    "name": "Snowrunners",
+    "text": "In a Snowy area, spell damage and healing increased by an additional $s1."
+   }
+  },
+  "biomes": [
+   "snowy"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:snowy": "text of spell 1308351"
+  }
+ },
+ {
+  "id": 278915,
+  "name": null,
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "1308764": {
+    "name": "Pauldrons of Shattered Summits",
+    "text": "Strength increased by $s1 in Mountainous areas. In a Mountainous area, Strength increased by $s1."
+   }
+  },
+  "biomes": [
+   "mountainous"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:mountainous": "AreaGroup 9165 on spell 1308764"
+  }
+ },
+ {
+  "id": 278920,
+  "name": "Talusguard Legplates",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 7,
+  "spells": {
+   "1308769": {
+    "name": "Talusguard",
+    "text": "Increases your chance to Block attacks with a shield by ${$s1/5}.1%. This effect is doubled in Mountainous areas."
+   },
+   "1308770": {
+    "name": "Talusguard",
+    "text": "In a Mountainous area, chance to Block attacks with a shield increased by an additional ${$s1/5}.1%."
+   }
+  },
+  "biomes": [
+   "mountainous"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:mountainous": "text of spell 1308769"
+  }
+ },
+ {
+  "id": 279863,
+  "name": "Black Horn Necklace",
+  "quality": 3,
+  "ilvl": 43,
+  "req": 38,
+  "slot": 2,
+  "spells": {
+   "1320330": {
+    "name": "Black Horn Necklace",
+    "text": "Increases healing done by up to $s1 and damage done by up to $s2 for all magical spells and effects. This effect is doubled in Strongholds and Cities."
+   },
+   "1320332": {
+    "name": "Black Horn Necklace",
+    "text": "In a Stronghold or City, healing done increased by up to $w1 and spell damage done increased by up to $w2."
+   }
+  },
+  "biomes": [
+   "stronghold"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:stronghold": "text of spell 1320330"
+  }
+ },
+ {
+  "id": 279891,
+  "name": "Guidance of Ursoc",
+  "quality": 2,
+  "ilvl": 57,
+  "req": 1,
+  "slot": 16,
+  "spells": {
+   "1308520": {
+    "name": "Guidance of Ursoc",
+    "text": "Movement speed increased by $s1% in Forest and Grassland areas. Movement speed increased by $s1%."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "AreaGroup 9161 on spell 1308520"
+  }
+ },
+ {
+  "id": 279892,
+  "name": "Wisdom of Ursol",
+  "quality": 2,
+  "ilvl": 57,
+  "req": 1,
+  "slot": 16,
+  "spells": {
+   "1308531": {
+    "name": "Wisdom of Ursol",
+    "text": "Restores $s1 Mana per 5 sec in Forest and Grassland areas. In a Forest or Grassland area, restoring $s1 Mana every 5 sec."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "AreaGroup 9161 on spell 1308531"
+  }
+ },
+ {
+  "id": 280032,
+  "name": "Bolt's Charged Eyeball",
+  "quality": 3,
+  "ilvl": 63,
+  "req": 58,
+  "slot": 12,
+  "spells": {
+   "1311505": {
+    "name": "Grounded Electroshocks",
+    "text": "Dealing damage has a chance to deal $1315996s1 Nature damage to you or your current target. Deals $s2 times as much damage to Dinosaurs."
+   }
+  },
+  "biomes": [],
+  "types": [],
+  "families": [
+   "Dinosaurs"
+  ],
+  "how": {
+   "family:Dinosaurs": "text of spell 1311505"
+  }
+ },
+ {
+  "id": 280206,
+  "name": "Abysswalker Greathammer",
+  "quality": 4,
+  "ilvl": 65,
+  "req": 60,
+  "slot": 17,
+  "spells": {
+   "1307940": {
+    "name": "Light in the Dark",
+    "text": "Deal $s1 Holy damage to the target. Deals $s2 times as much damage to Undead and Demons."
+   }
+  },
+  "biomes": [],
+  "types": [
+   6,
+   3
+  ],
+  "families": [
+   "Undead",
+   "Demons"
+  ],
+  "how": {
+   "family:Undead": "text of spell 1307940",
+   "type:6": "text of spell 1307940 (Undead)",
+   "family:Demons": "text of spell 1307940",
+   "type:3": "text of spell 1307940 (Demons)"
+  }
+ },
+ {
+  "id": 286556,
+  "name": "Winds of Tanaris",
+  "quality": 3,
+  "ilvl": 53,
+  "req": 48,
+  "slot": 12,
+  "spells": {
+   "1320579": {
+    "name": "Desert Winds",
+    "text": "Slows nearby enemies by $s1% for $d, increased to $s2% in Desert areas. Movement speed reduced by $w1%."
+   }
+  },
+  "biomes": [
+   "desert"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:desert": "text of spell 1320579"
+  }
+ },
+ {
+  "id": 287043,
+  "name": "Predaceous Band",
+  "quality": 3,
+  "ilvl": 60,
+  "req": 55,
+  "slot": 11,
+  "spells": {
+   "1308520": {
+    "name": "Guidance of Ursoc",
+    "text": "Movement speed increased by $s1% in Forest and Grassland areas. Movement speed increased by $s1%."
+   }
+  },
+  "biomes": [
+   "forest"
+  ],
+  "types": [],
+  "families": [],
+  "how": {
+   "biome:forest": "AreaGroup 9161 on spell 1308520"
+  }
+ },
+ {
+  "id": 289302,
+  "name": "Quel'Serrar",
+  "quality": null,
+  "ilvl": null,
+  "req": null,
+  "slot": null,
+  "spells": {
+   "22850": {
+    "name": "Sanctuary",
+    "text": "Grants the wielder $s1 Defense, $s2 Armor, $s3 Attack Power, and $s4 additional Attack Power against Dragonkin for $d. Armor increased by $s2, Defense increased by $s1, Attack Power increased by $s3, and Attack Power against Dragonkin increased by $s4."
+   }
+  },
+  "biomes": [],
+  "types": [
+   2
+  ],
+  "families": [],
+  "how": {
+   "type:2": "aura 102 (melee attack power) type mask 2 on spell 22850"
+  }
+ }
+]

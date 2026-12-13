@@ -1,0 +1,20 @@
+## Interface: 16001
+## Title: sado_Atlas
+## Notes: Biomes of the zone you are in, creature type of your target, and an atlas of zones, dungeons, raids, bosses and situational items (biomes, enemy types).
+## Author: sado
+## Version: 1.11.1
+## SavedVariables: sado_AtlasDB
+sado_Atlas_Locale.lua
+sado_Atlas_Data.lua
+sado_Atlas_Items.lua
+sado_Atlas_Models.lua
+sado_Atlas_Sources.lua
+sado_Atlas_Media.lua
+sado_Atlas_Core.lua
+sado_Atlas_Origins.lua
+sado_Atlas_Reminder.lua
+sado_Atlas_Profiles.lua
+sado_Atlas_Icons.lua
+sado_Atlas_Main.lua
+sado_Atlas_ReminderUI.lua
+sado_Atlas_Book.lua
